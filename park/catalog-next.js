@@ -9,7 +9,7 @@ export const SITE = {
   role: '3D artist and animator',
   email: 'harpreetsinghuppal26@gmail.com',
   // "Classic view" goes to the earlier homepage, kept at /classic.html when the park went live.
-  classicUrl: 'https://happysingh3d.com/classic.html',
+  classicUrl: 'https://happysingh3d.com/preview/classic.html', // preview: the new classic page; goes back to /classic.html when this replaces the live park
   resumeUrl: 'https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf',
   links: [
     ['Gumroad', 'https://deadhunk.gumroad.com/'],
@@ -38,8 +38,7 @@ export const AVENUES = [
   { id: 'east', angle: 90, length: 117, width: 7 },
   { id: 'market', angle: 140, length: 98, width: 10 },
   { id: 'south', angle: 180, length: 156, width: 7 },
-  { id: 'games', angle: 255, length: 116, width: 8 },
-  { id: 'frontier', angle: 315, length: 92, width: 6 },
+  { id: 'games', angle: 255, length: 160, width: 8 }, // one long games street; Project Frontier closes it, new games move in along it
 ];
 export const GATE = { d: 140 }, SPAWN = { d: 150 };
 const ccv = id => `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View`;
@@ -219,8 +218,8 @@ export const BUILDINGS = [
     ],
   },
   {
-    id: 'frontier', type: 'outpost', at: A(315, 100), w: 14, d: 10, h: 6.5,
-    title: 'Project Frontier', sub: 'Survival game in Unity, in development', district: 'Games in development', accent: '#d98a3a',
+    id: 'frontier', type: 'outpost', at: A(255, 166), w: 14, d: 10, h: 6.5,
+    title: 'Project Frontier', sub: 'Survival game in Unity, in development', district: 'Games', accent: '#d98a3a',
     tagline: 'A first-person survival game. The war ended; the instructions didn’t.',
     items: [{ id: 'frontier', title: 'Project Frontier', kind: 'images', cover: img('frontier-river'),
       images: [['River, in the engine', img('frontier-river')], ['Meadow, in the engine', img('frontier-meadow')], ['Forest, in the engine', img('frontier-forest')], ['Concept: the starting region', img('frontier-concept-start')], ['Concept: the reclaimed world', img('frontier-concept-reclaimed')]],
@@ -246,14 +245,13 @@ export const BUILDINGS = [
       description: 'Held tools and weapons. Six were made from the game’s own inventory icons; first-person grips come next. AI-assisted game assets in production, not final art: built with Tripo from my reference sheets, then curated, textured and set up for Unity by me. Rendered in Blender (Cycles) from three angles.', meta: 'Tripo (AI) + Blender + Unity · 8 assets · in production' }],
   },
   {
-    id: 'itch', type: 'marquee', at: A(255, 120), w: 10, d: 3, h: 9, opens: 'link', href: 'https://deadhunk.itch.io/',
+    id: 'itch', type: 'marquee', at: A(255, 124, -17), face: A(255, 124), w: 10, d: 3, h: 9, opens: 'link', href: 'https://deadhunk.itch.io/',
     title: '18 games on itch.io', sub: 'Browser games: opens itch.io', district: 'Games', accent: '#fa5c5c',
     tagline: 'Eighteen browser games, from bullet-heaven to streamer party games.',
     games: ['Hive Adapt', 'Shardfall', 'Block City Mayhem', 'Marble Mayhem', 'Chat Court', 'Chat Royale', 'Crowd Defusal', 'Dungeon Panic', 'Titan Rumble', 'Aetherforge', 'Rhythm Surge', 'Shadow Blade', 'Cosmic Forge', 'Abyss Deck', 'Void Drifter', 'Neon Grid', 'Deep Core', 'Chrono Survivors'],
     items: [{ id: 'itch', title: 'DeadHunk on itch.io', kind: 'link', href: 'https://deadhunk.itch.io/', hrefLabel: 'See all 18 games',
       description: 'Eighteen games that play in the browser: Hive Adapt, Shardfall, Block City Mayhem, Marble Mayhem, Chrono Survivors, Rhythm Surge, Shadow Blade, Void Drifter and more, including party games made for streamers and their chat.', meta: 'Browser games' }],
   },
-  { id: 'plot-2', type: 'plot', at: A(315, 64, -18), face: A(315, 64), w: 14, d: 12, overview: false, title: 'Coming soon', sub: 'New work moves in here', district: 'Empty plot', accent: '#e07a2d', items: [] },
 ];
 
 // The park's districts. Each avenue starts with a gate; from above, only these gates carry a name tag,
@@ -261,11 +259,10 @@ export const BUILDINGS = [
 // main: true marks the districts a visitor should see first.
 export const DISTRICTS = [
   { id: 'animation', n: '01', title: 'Animation', sub: 'Rigs, motion and effects', angle: 0, accent: '#3d8fb8', main: true, hero: 'animation', stop: 126 },
-  { id: 'games', n: '02', title: 'Games', sub: 'Play them in the browser', angle: 255, accent: '#f0a030', main: true, anchor: [66, 16], stop: 66 },
+  { id: 'games', n: '02', title: 'Games', sub: 'Play them, and Project Frontier', angle: 255, accent: '#f0a030', main: true, anchor: [92, 16], stop: 38 },
   { id: 'video', n: '03', title: 'Video', sub: 'Edits and motion graphics', angle: 90, accent: '#d4577a', main: true, hero: 'video', stop: 108 },
   { id: 'design', n: '04', title: 'Design', sub: 'Brand, packaging, type', angle: 45, accent: '#0d99ff', main: true, hero: 'design', stop: 82 },
-  { id: 'frontier', n: '05', title: 'Project Frontier', sub: 'My survival game, in progress', angle: 315, accent: '#d98a3a', hero: 'frontier', stop: 84 },
-  { id: 'tools', n: '06', title: 'Toolkit', sub: 'Blender add-ons and web tools', angle: 140, accent: '#2f9c95', anchor: [70, 10], stop: 60 },
+  { id: 'tools', n: '05', title: 'Toolkit', sub: 'Blender add-ons and web tools', angle: 140, accent: '#2f9c95', anchor: [70, 10], stop: 60 },
 ];
 
 
@@ -279,8 +276,8 @@ const STANDEES = [
   ['Shadow Blade', 'One blade, a thousand chances', 'shadow-blade', '#e8c33d'],
 ];
 export const EXHIBITS = [
-  { avenue: 0, d: 26, side: -1, kind: 'poster', building: 'animation', item: 'character-rig' },
-  { avenue: 0, d: 26, side: 1, kind: 'poster', building: 'animation', item: 'animation-04' },
+  { avenue: 0, d: 31, side: -1, kind: 'poster', building: 'animation', item: 'character-rig' },
+  { avenue: 0, d: 31, side: 1, kind: 'poster', building: 'animation', item: 'animation-04' },
   { avenue: 0, d: 38, side: -1, kind: 'model', building: 'creatures', item: 'crawler', h: 1.6 },
   { avenue: 0, d: 38, side: 1, kind: 'model', building: 'creatures', item: 'spitter', h: 1.8 },
   { avenue: 0, d: 50, side: -1, kind: 'poster', building: 'animation', item: 'animation-01' },
@@ -291,26 +288,26 @@ export const EXHIBITS = [
   { avenue: 0, d: 74, side: 1, kind: 'model', building: 'creatures', item: 'hiveboss', h: 2.8 },
   { avenue: 0, d: 82, side: 1, kind: 'model', building: 'creatures', item: 'matriarch', h: 2.6 },
   { avenue: 0, d: 104, side: -1, kind: 'poster', building: 'animation', item: 'pipeline' },
-  { avenue: 90, d: 30, side: 1, kind: 'screen', building: 'video', item: 'judge-edit' },
+  { avenue: 90, d: 36, side: 1, kind: 'screen', building: 'video', item: 'judge-edit' },
   { avenue: 90, d: 50, side: -1, kind: 'screen', building: 'video', item: 'motion' },
   { avenue: 90, d: 70, side: 1, kind: 'screen', building: 'video', item: 'short-film' },
-  { avenue: 45, d: 30, side: -1, kind: 'easel', building: 'design', item: 'brand' },
+  { avenue: 45, d: 36, side: -1, kind: 'easel', building: 'design', item: 'brand' },
   { avenue: 45, d: 46, side: 1, kind: 'easel', building: 'design', item: 'honey' },
   { avenue: 45, d: 62, side: -1, kind: 'easel', building: 'design', item: 'typography' },
-  { avenue: 315, d: 30, side: -1, kind: 'poster', building: 'frontier', item: 'frontier', image: 3 },
-  { avenue: 315, d: 30, side: 1, kind: 'poster', building: 'frontier', item: 'frontier', image: 0 },
-  { avenue: 315, d: 46, side: -1, kind: 'poster', building: 'frontier', item: 'frontier-vehicles', image: 0 },
-  { avenue: 315, d: 46, side: 1, kind: 'poster', building: 'frontier', item: 'frontier-props', image: 0 },
-  { avenue: 315, d: 62, side: 1, kind: 'poster', building: 'frontier', item: 'frontier-yard', image: 0 },
-  { avenue: 315, d: 80, side: -1, kind: 'poster', building: 'frontier', item: 'frontier-packs', image: 0 },
-  { avenue: 315, d: 80, side: 1, kind: 'poster', building: 'frontier', item: 'frontier-tools', image: 3 },
-  ...[[22, -1], [22, 1], [64, -1], [64, 1], [108, -1], [108, 1]].map(([d, side], i) => ({ avenue: 255, d, side, kind: 'standee',
+  { avenue: 255, d: 132, side: -1, kind: 'poster', building: 'frontier', item: 'frontier', image: 3 },
+  { avenue: 255, d: 132, side: 1, kind: 'poster', building: 'frontier', item: 'frontier', image: 0 },
+  { avenue: 255, d: 141, side: -1, kind: 'poster', building: 'frontier', item: 'frontier-vehicles', image: 0 },
+  { avenue: 255, d: 141, side: 1, kind: 'poster', building: 'frontier', item: 'frontier-props', image: 0 },
+  { avenue: 255, d: 150, side: -1, kind: 'poster', building: 'frontier', item: 'frontier-yard', image: 0 },
+  { avenue: 255, d: 150, side: 1, kind: 'poster', building: 'frontier', item: 'frontier-packs', image: 0 },
+  { avenue: 255, d: 122, side: 1, kind: 'poster', building: 'frontier', item: 'frontier-tools', image: 3 },
+  ...[[31, -1], [31, 1], [64, -1], [64, 1], [100, -1], [100, 1]].map(([d, side], i) => ({ avenue: 255, d, side, kind: 'standee',
     title: STANDEES[i][0], sub: STANDEES[i][1], href: `https://deadhunk.itch.io/${STANDEES[i][2]}`, color: STANDEES[i][3] })),
 ];
 
 // Shortcut chips along the bottom: one per district, plus About. The fox runs to the gate.
 export const CHIPS = [
-  ...DISTRICTS.map(d => ({ label: d.title, district: d.id })),
+  ...DISTRICTS.flatMap(d => d.id === 'games' ? [{ label: d.title, district: d.id }, { label: 'Project Frontier', id: 'frontier' }] : [{ label: d.title, district: d.id }]),
   { label: 'About', id: 'about' },
 ];
 

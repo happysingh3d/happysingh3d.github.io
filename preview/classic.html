@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/park/">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Happy Singh — 3D artist and animator (classic view, preview)</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Happy Singh: animation, video editing, graphic design, games and tools for 3D artists, on one page.">
+  <meta name="theme-color" content="#121a4f">
+  <link rel="icon" href="assets/img/hs.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="classic-next.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+  <script type="module" src="classic-next.js"></script>
+</head>
+<body class="royal">
+  <a class="skip-link" href="#main">Skip to the work</a>
+  <header class="top">
+    <a class="mark" href="/preview/classic.html"><span class="mono">HS</span><span><b>Happy Singh</b><small>3D artist and animator</small></span></a>
+    <button id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Sections">
+      <a href="/preview/classic.html#animation">Animation</a><a href="/preview/classic.html#video">Video</a><a href="/preview/classic.html#design">Design</a><a href="/preview/classic.html#games">Games</a><a href="/preview/classic.html#toolkit">Toolkit</a><a href="/preview/classic.html#about">About</a>
+      <a class="nav-park" href="/preview/">Walk the 3D park ↗</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-in">
+      <span class="kicker">Mohali, India · Maya · Blender · Unity</span>
+      <h1>Happy Singh</h1>
+      <p class="lead">I rig and animate characters, build real-time 3D for games and VR, and edit video and design along the way. Everything I make lives below, one section per craft.</p>
+      <div class="row">
+        <a class="btn-gold" href="/preview/">Walk the 3D park</a>
+        <a class="btn-line light" href="https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      </div>
+      <ul class="hero-index">
+        <li><a href="/preview/classic.html#animation"><span>01</span>Animation</a></li>
+        <li><a href="/preview/classic.html#video"><span>02</span>Video editing</a></li>
+        <li><a href="/preview/classic.html#design"><span>03</span>Graphic design</a></li>
+        <li><a href="/preview/classic.html#games"><span>04</span>Games</a></li>
+        <li><a href="/preview/classic.html#toolkit"><span>05</span>Toolkit</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <main id="main" class="page"></main>
+
+  <section id="about" class="about-royal">
+    <div class="page about-in">
+      <img id="about-photo" alt="Happy Singh" width="220" height="220">
+      <div>
+        <span class="kicker">About</span>
+        <h2>Hello, I’m Happy.</h2>
+        <div id="about-body"></div>
+        <p class="row"><a id="about-mail" class="btn-gold" href="#"></a><a id="about-resume" class="btn-line light" href="#" target="_blank" rel="noopener">Résumé (PDF)</a></p>
+        <p id="about-links" class="about-links-royal"></p>
+      </div>
+    </div>
+  </section>
+  <footer class="foot"><span>© <span id="year"></span> Harpreet Singh Uppal</span><a href="/preview/">Walk the 3D park ↗</a></footer>
+
+  <dialog id="inspector" class="inspector"></dialog>
+</body>
+</html>
