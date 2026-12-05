@@ -6,63 +6,124 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Happy Singh — 3D artist and animator (classic view, preview)</title>
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Happy Singh: animation, video editing, graphic design, games and tools for 3D artists, on one page.">
-  <meta name="theme-color" content="#121a4f">
+  <meta name="description" content="Happy Singh, 3D artist and animator from Mohali: animation, video editing, graphic design, games and tools for 3D artists.">
+  <meta name="theme-color" content="#4a1420">
   <link rel="icon" href="assets/img/hs.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="classic-next.css">
   <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
   <script type="module" src="classic-next.js"></script>
 </head>
-<body class="royal">
-  <a class="skip-link" href="#main">Skip to the work</a>
-  <header class="top">
-    <a class="mark" href="/preview/classic.html"><span class="mono">HS</span><span><b>Happy Singh</b><small>3D artist and animator</small></span></a>
-    <button id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" aria-label="Sections">
-      <a href="/preview/classic.html#animation">Animation</a><a href="/preview/classic.html#video">Video</a><a href="/preview/classic.html#design">Design</a><a href="/preview/classic.html#games">Games</a><a href="/preview/classic.html#toolkit">Toolkit</a><a href="/preview/classic.html#about">About</a>
-      <a class="nav-park" href="/preview/">Walk the 3D park ↗</a>
+<body class="durbar">
+  <a class="skip-link" href="#console">Skip to the work</a>
+
+  <header class="bar">
+    <a class="mark" href="/preview/classic.html" aria-label="Happy Singh, home"><span class="mark-hs">HS</span><span class="mark-name">Happy Singh</span></a>
+    <nav class="bar-nav" aria-label="Sections">
+      <a href="/preview/classic.html#console">Websites</a>
+      <a href="/preview/classic.html#games">Games</a>
+      <a href="/preview/classic.html#studio">Studio wall</a>
+      <a href="/preview/classic.html#about">About</a>
+      <a class="bar-park" href="/preview/">Walk the 3D park</a>
     </nav>
   </header>
 
-  <section class="hero">
-    <div class="hero-in">
-      <span class="kicker">Mohali, India · Maya · Blender · Unity</span>
-      <h1>Happy Singh</h1>
-      <p class="lead">I rig and animate characters, build real-time 3D for games and VR, and edit video and design along the way. Everything I make lives below, one section per craft.</p>
-      <div class="row">
-        <a class="btn-gold" href="/preview/">Walk the 3D park</a>
-        <a class="btn-line light" href="https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">hi, i’m happy.<br>welcome to my studio.</h1>
+      <p class="hero-by"><b>By day</b> I make 3D assets and animation for VR and MR training apps at a studio in Mohali.</p>
+      <p class="hero-by"><b>By night</b> I’m DeadHunk: browser games, Blender add-ons, and a survival game I’m rebuilding in Unreal.</p>
+      <div class="hero-actions">
+        <a class="btn-marigold" href="/preview/">Walk the 3D park</a>
+        <a class="btn-thread" href="https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
       </div>
-      <ul class="hero-index">
-        <li><a href="/preview/classic.html#animation"><span>01</span>Animation</a></li>
-        <li><a href="/preview/classic.html#video"><span>02</span>Video editing</a></li>
-        <li><a href="/preview/classic.html#design"><span>03</span>Graphic design</a></li>
-        <li><a href="/preview/classic.html#games"><span>04</span>Games</a></li>
-        <li><a href="/preview/classic.html#toolkit"><span>05</span>Toolkit</a></li>
+    </div>
+    <figure class="jharokha">
+      <div class="jharokha-arch"><img src="assets/web/happy-tall.webp" alt="Happy Singh in his studio" width="720" height="1280"></div>
+      <ul class="stickers" aria-label="Tools I use">
+        <li style="--r:-8deg;--x:-14%;--y:8%">Maya</li>
+        <li style="--r:6deg;--x:78%;--y:4%">Blender</li>
+        <li style="--r:-4deg;--x:84%;--y:40%">Unreal 5</li>
+        <li style="--r:9deg;--x:-18%;--y:46%">Unity</li>
+        <li style="--r:-7deg;--x:80%;--y:74%">ZBrush</li>
+        <li style="--r:5deg;--x:-12%;--y:80%">Substance</li>
+        <li class="sticker-fox" style="--r:-3deg;--x:30%;--y:93%">AI lover</li>
       </ul>
-    </div>
+    </figure>
   </section>
 
-  <main id="main" class="page"></main>
+  <main id="main">
+    <section id="console" class="console-sec" aria-labelledby="console-title">
+      <div class="wrap">
+        <h2 id="console-title">Pick a cartridge.</h2>
+        <p class="sec-lead">Each cartridge is a full website of my work. Slot one in, then press start.</p>
+        <div class="console">
+          <div class="tv">
+            <div class="tv-screen" id="tv-screen">
+              <img id="tv-poster" alt="">
+              <div class="tv-frame" id="tv-frame"></div>
+              <div class="tv-title" id="tv-title"><b></b><span></span></div>
+            </div>
+            <div class="tv-base">
+              <span class="tv-played" id="tv-played">Played 0 of 4</span>
+              <button class="btn-start" id="tv-start" type="button">Press start</button>
+            </div>
+          </div>
+          <div class="rack" id="rack" role="listbox" aria-label="Websites"></div>
+        </div>
+      </div>
+    </section>
 
-  <section id="about" class="about-royal">
-    <div class="page about-in">
-      <img id="about-photo" alt="Happy Singh" width="220" height="220">
-      <div>
-        <span class="kicker">About</span>
-        <h2>Hello, I’m Happy.</h2>
+    <section id="games" class="games-sec" aria-labelledby="games-title">
+      <div class="wrap">
+        <h2 id="games-title">The game shelf.</h2>
+        <p class="sec-lead">My survival game, and games you can play right here in the browser.</p>
+        <div id="frontier"></div>
+        <div class="shelf" id="shelf"></div>
+      </div>
+    </section>
+
+    <section id="studio" class="studio-sec" aria-labelledby="studio-title">
+      <div class="wrap">
+        <h2 id="studio-title">The studio wall.</h2>
+        <p class="sec-lead">Pieces pinned up from every craft. Open one for the full recording or the original files.</p>
+        <div class="wall-filters" id="wall-filters" role="group" aria-label="Show"></div>
+        <div class="wall" id="wall"></div>
+      </div>
+    </section>
+  </main>
+
+  <section id="about" class="about-sec" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <img class="about-photo" src="assets/web/happy-talk.webp" alt="Happy Singh explaining something at his desk" width="1400" height="788" loading="lazy">
+      <div class="about-copy">
+        <h2 id="about-title">A bit about me.</h2>
         <div id="about-body"></div>
-        <p class="row"><a id="about-mail" class="btn-gold" href="#"></a><a id="about-resume" class="btn-line light" href="#" target="_blank" rel="noopener">Résumé (PDF)</a></p>
-        <p id="about-links" class="about-links-royal"></p>
+        <ul class="facts">
+          <li><b>Based in</b> Mohali, Punjab</li>
+          <li><b>Speaks</b> Punjabi, Hindi, English</li>
+          <li><b>Online as</b> DeadHunk</li>
+        </ul>
       </div>
     </div>
   </section>
-  <footer class="foot"><span>© <span id="year"></span> Harpreet Singh Uppal</span><a href="/preview/">Walk the 3D park ↗</a></footer>
 
+  <section class="lantern-sec" aria-labelledby="lantern-title">
+    <div class="wrap lantern-grid">
+      <button class="lantern" id="lantern" type="button" aria-describedby="lantern-hint"><span class="lantern-body"></span><span class="lantern-glow"></span></button>
+      <div>
+        <h2 id="lantern-title">Light the lantern, say hello.</h2>
+        <p id="lantern-hint" class="lantern-hint">Tap the lantern three times. Or skip the ritual and write to me.</p>
+        <p class="contact-row"><a id="mail" class="btn-marigold" href="#"></a><a class="btn-thread" href="https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></p>
+        <p class="links" id="links"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot"><span>© <span id="year"></span> Harpreet Singh Uppal</span><a href="/preview/">Walk the 3D park</a></footer>
   <dialog id="inspector" class="inspector"></dialog>
 </body>
 </html>

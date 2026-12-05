@@ -577,16 +577,49 @@ async function init() {
   const pathGeos = [], segs = [];
   const strip = (ax, az, bx, bz, w) => {
     const len = Math.hypot(bx - ax, bz - az); const g = new THREE.PlaneGeometry(w, len); g.rotateX(-Math.PI / 2); g.rotateY(Math.atan2(bx - ax, bz - az));
-    g.translate((ax + bx) / 2, 0.03, (az + bz) / 2); pathGeos.push(g); segs.push({ ax, az, bx, bz, hw: w / 2 + 2.5 });
+    g.translate((ax + bx) / 2, 0.03, (az + bz) / 2); pathGeos.push(g); segs.push({ ax, az, bx, bz, hw: w / 2 + 2.5, w });
   };
   // paths, plaza and plaza ring sit a few cm apart; polygon offsets keep them from flickering at overview distance
   // six district avenues run out from the plaza; side buildings get a short path to their avenue
-  for (const av of AVENUES) { const [ax, az] = A(av.angle, 17), [bx, bz] = A(av.angle, av.length); strip(ax, az, bx, bz, av.width); }
+  for (const av of AVENUES) { const [ax, az] = A(av.angle, 17), [bx, bz] = A(av.angle, av.length); strip(ax, az, bx, bz, av.width); segs[segs.length - 1].avenue = true; }
+  { const [ax, az] = A(180, 17), [bx, bz] = A(180, 23.6); strip(ax, az, bx, bz, 3); segs[segs.length - 1].avenue = true; } // a short walk to the About kiosk
   for (const p of places) { if (p.hidden || !p.b.face || p.b.type === 'shop') continue; strip(p.front.x, p.front.z, p.b.face[0], p.b.face[1], 4); }
-  scene.add(Object.assign(new THREE.Mesh(worldUV(mergeGeometries(pathGeos), 3.2), pavingMat), { receiveShadow: true }));
+  // the bed under the stones: dark packed grit that shows in the joints
+  scene.add(Object.assign(new THREE.Mesh(mergeGeometries(pathGeos), M(0x6b6252, { roughness: 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })), { receiveShadow: true }));
 
-  const plaza = new THREE.Mesh(worldUV(new THREE.CircleGeometry(18, 64), 4.2, false), plazaMat); plaza.rotation.x = -Math.PI / 2; plaza.position.set(PLAZA[0], 0.04, PLAZA[1]); plaza.receiveShadow = true; scene.add(plaza);
-  const plazaRing = new THREE.Mesh(new THREE.RingGeometry(14.2, 14.8, 64), M(0x9c8e78, { polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 })); plazaRing.rotation.x = -Math.PI / 2; plazaRing.position.set(PLAZA[0], 0.05, PLAZA[1]); scene.add(plazaRing);
+  const plaza = new THREE.Mesh(new THREE.CircleGeometry(18, 64), M(0x6b6252, { roughness: 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })); plaza.rotation.x = -Math.PI / 2; plaza.position.set(PLAZA[0], 0.04, PLAZA[1]); plaza.receiveShadow = true; scene.add(plaza);
+  // ---------- laid stone: every path is real flagstones set in rows with kerbs along both edges; the plaza is laid in rings ----------
+  { const shapes = []; // a few irregular slab outlines on a unit square, chamfered and jittered like hand-cut stone
+    for (let k = 0; k < 6; k++) { const sh = new THREE.Shape(), c = 0.1 + rnd() * 0.08, j = () => (rnd() - 0.5) * 0.07;
+      const pts = [[-0.5 + c, -0.5], [0.5 - c, -0.5], [0.5, -0.5 + c], [0.5, 0.5 - c], [0.5 - c, 0.5], [-0.5 + c, 0.5], [-0.5, 0.5 - c], [-0.5, -0.5 + c]].map(([x, y]) => [x + j(), y + j()]);
+      pts.forEach(([x, y], i) => sh[i ? 'lineTo' : 'moveTo'](x, y)); sh.closePath();
+      const g = new THREE.ExtrudeGeometry(sh, { depth: 0.07, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.02, bevelSegments: 1 }); g.rotateX(-Math.PI / 2); g.translate(0, 0.015, 0); g.deleteAttribute('uv'); shapes.push(g); }
+    const lists = shapes.map(() => []), kerbs = [];
+    const STONE = ['#cbc2b0', '#bfb5a2', '#d6cdbc', '#b3a893', '#c6bba6', '#a89c86', '#d0c5b0'];
+    const put = (x, z, sx, sz, rot) => lists[Math.floor(rnd() * shapes.length)].push([x, z, sx, sz, rot]);
+    for (const sg of segs) {
+      const len = Math.hypot(sg.bx - sg.ax, sg.bz - sg.az), ux = (sg.bx - sg.ax) / len, uz = (sg.bz - sg.az) / len, rot = Math.atan2(ux, uz), w = sg.w;
+      const s0 = sg.avenue ? 1.4 : 0, s1 = sg.avenue ? len : len - 4.2; // avenues start past the plaza; side paths stop short of the avenue they join
+      for (let d = s0; d < s1;) {
+        const rowD = Math.min(0.85 + rnd() * 0.55, s1 - d); if (rowD < 0.35) break;
+        for (let x = -w / 2 + 0.12; x < w / 2 - 0.25;) { const sw = Math.min(0.7 + rnd() * 0.8, w / 2 - 0.08 - x); if (sw < 0.3) break;
+          const cx = x + sw / 2, cd = d + rowD / 2; put(sg.ax + ux * cd + uz * cx, sg.az + uz * cd - ux * cx, sw - 0.09, rowD - 0.09, rot + (rnd() - 0.5) * 0.06); x += sw; }
+        d += rowD;
+      }
+      for (const side of [-1, 1]) for (let d = s0; d < s1 - 0.6; d += 1.3) { const cx = side * (w / 2 + 0.1), cd = d + 0.65; kerbs.push([sg.ax + ux * cd + uz * cx, sg.az + uz * cd - ux * cx, rot]); }
+    }
+    for (let r = 10.75; r < 17.9; r += 0.95) { const n = Math.floor(Math.PI * 2 * r / (0.95 + rnd() * 0.35)), off = rnd(); for (let i = 0; i < n; i++) { const a = (i + off) / n * Math.PI * 2, arc = Math.PI * 2 * r / n; put(PLAZA[0] + Math.sin(a) * (r + 0.42), PLAZA[1] - Math.cos(a) * (r + 0.42), arc - 0.09, 0.86, -a); } }
+    const mouths = [...AVENUES.map(av => [av.angle * Math.PI / 180, av.width / 2 + 0.6]), [Math.PI, 1.9]]; // no kerb across a path where it meets the plaza
+    for (let i = 0, n = 96; i < n; i++) { const a = i / n * Math.PI * 2; if (mouths.some(([ma, hw]) => Math.abs(Math.atan2(Math.sin(a - ma), Math.cos(a - ma))) * 18.1 < hw)) continue; kerbs.push([PLAZA[0] + Math.sin(a) * 18.1, PLAZA[1] - Math.cos(a) * 18.1, -a + Math.PI / 2]); }
+    const mm = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), cc = new THREE.Color(), pos = new THREE.Vector3(), sc = new THREE.Vector3();
+    const stoneMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, envMapIntensity: 0.35 });
+    shapes.forEach((geo, k) => { const list = lists[k]; if (!list.length) return; const im = new THREE.InstancedMesh(geo, stoneMat, list.length);
+      list.forEach(([x, z, sx, sz, r], i) => { im.setMatrixAt(i, mm.compose(pos.set(x, 0.045, z), q.setFromAxisAngle(up, r), sc.set(sx, 0.85 + rnd() * 0.3, sz))); im.setColorAt(i, cc.set(STONE[Math.floor(rnd() * STONE.length)]).multiplyScalar(0.92 + rnd() * 0.12)); });
+      im.receiveShadow = true; scene.add(im); });
+    const kerbGeo = new THREE.BoxGeometry(0.28, 0.16, 1.24); kerbGeo.translate(0, 0.08, 0);
+    const km = new THREE.InstancedMesh(kerbGeo, new THREE.MeshStandardMaterial({ color: 0x8f8574, roughness: 0.9 }), kerbs.length);
+    kerbs.forEach(([x, z, r], i) => km.setMatrixAt(i, mm.compose(pos.set(x, 0, z), q.setFromAxisAngle(up, r), sc.set(1, 1, 1))));
+    km.receiveShadow = true; km.castShadow = true; scene.add(km); }
   keepCircle(PLAZA[0], PLAZA[1], 23);
   // ---------- fountain: a real basin with rippling, reflective water, rising jets and falling spray ----------
   const WATER_Y = 0.72, FX = PLAZA[0], FZ = PLAZA[1];
@@ -595,6 +628,11 @@ async function init() {
   const blockMap = canvasTex(blockC, true), blockBump = canvasTex(blockC);
   const stoneM = new THREE.MeshStandardMaterial({ map: blockMap, bumpMap: blockBump, bumpScale: 1.6, roughness: 0.8, envMapIntensity: 0.5 });
   blockMap.repeat.set(0.28, 0.5); blockBump.repeat.copy(blockMap.repeat);
+  // speckled granite: no joints, so it wraps the round column and bowl without stripes
+  const graniteC = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#d9d1c1'; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 5000; i++) { g.fillStyle = ['#c7bdab', '#e6dfd1', '#b5aa96', '#cfc6b4', '#a79b86'][i % 5]; const r = 0.6 + rnd() * 1.6; g.fillRect(rnd() * 256, rnd() * 256, r, r); } return c; })();
+  const graniteMap = canvasTex(graniteC, true); graniteMap.repeat.set(3, 1);
+  const graniteM = new THREE.MeshStandardMaterial({ map: graniteMap, bumpMap: canvasTex(graniteC), bumpScale: 0.6, roughness: 0.7, envMapIntensity: 0.5 });
   const roundStone = (repX, repY) => { const m = stoneM.clone(); m.map = blockMap.clone(); m.map.repeat.set(repX, repY); m.map.needsUpdate = true; m.bumpMap = blockBump.clone(); m.bumpMap.repeat.set(repX, repY); m.bumpMap.needsUpdate = true; return m; };
   { const ring = new THREE.Shape(); ring.absarc(0, 0, 9.9, 0, Math.PI * 2); const hole = new THREE.Path(); hole.absarc(0, 0, 9.05, 0, Math.PI * 2, true); ring.holes.push(hole);
     const wall = solid(new THREE.Mesh(new THREE.ExtrudeGeometry(ring, { depth: 0.95, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 2, curveSegments: 72 }), stoneM));
@@ -624,8 +662,8 @@ async function init() {
   const waterGeo = new THREE.RingGeometry(0.05, 9.06, 128, 30), water = new THREE.Mesh(waterGeo, waterMat); water.rotation.x = -Math.PI / 2; water.position.set(FX, WATER_Y, FZ); water.renderOrder = 1; scene.add(water);
   tickers.push((t, dt) => { if (reduced) return; rippleTex.offset.x += dt * 0.045; rippleTex.offset.y += dt * 0.03; rippleB.offset.x -= dt * 0.06; rippleB.offset.y += dt * 0.05; });
   // tiered centre: pedestal, a shallow upper bowl that spills a thin curtain of water
-  const column = solid(new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.25, 2.2, 28), roundStone(3, 1.2))); column.position.set(FX, 1.1, FZ); scene.add(column);
-  const bowl = solid(new THREE.Mesh(new THREE.CylinderGeometry(2.3, 1.0, 0.55, 40), roundStone(5, 0.4))); bowl.position.set(FX, 2.45, FZ); scene.add(bowl);
+  const column = solid(new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.25, 2.2, 28), graniteM)); column.position.set(FX, 1.1, FZ); scene.add(column);
+  const bowl = solid(new THREE.Mesh(new THREE.CylinderGeometry(2.3, 1.0, 0.55, 40), graniteM)); bowl.position.set(FX, 2.45, FZ); scene.add(bowl);
   const bowlWater = new THREE.Mesh(new THREE.CircleGeometry(2.1, 40), waterMat); bowlWater.rotation.x = -Math.PI / 2; bowlWater.position.set(FX, 2.71, FZ); scene.add(bowlWater);
   const curtainTex = tex2d(64, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.15, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,.35)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 90; i++) { c.fillStyle = `rgba(0,0,0,${0.3 + rnd() * 0.6})`; c.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 8 + rnd() * 40); } });
   curtainTex.wrapS = curtainTex.wrapT = THREE.RepeatWrapping; curtainTex.repeat.set(10, 1);
@@ -706,14 +744,6 @@ async function init() {
       colliders.push({ kind: 'circle', x, z, r: 1.3, h: 1.2 }); keepCircle(x, z, 2.6);
     }
     scene.add(solid(new THREE.Mesh(mergeGeometries(geos), M(0x9a6b45)))); }
-
-  // ---------- welcome gate ----------
-  { const gate = new THREE.Group(); gate.position.set(0, 0, GATE_Z);
-    for (const sx of [-1, 1]) { gate.add(box(2.6, 9, 2.6, M(0xebe6dc), sx * 12, 4.5, 0)); colliders.push({ kind: 'rect', x: sx * 12, z: GATE_Z, hw: 1.4, hd: 1.4, h: 11, cos: 1, sin: 0 }); }
-    gate.add(box(27, 3, 1.9, M(0x2f5f4f), 0, 9.6, 0));
-    const opts = { title: 'Happy Singh', sub: '3D artist and animator', bg: '#2f5f4f', fg: '#ffffff', subFg: '#cfe6dc', accent: '#e07a2d', align: 'center' };
-    const f = signMesh(opts, 23, 2.6); f.position.set(0, 9.6, 0.97); const bk = signMesh(opts, 23, 2.6); bk.position.set(0, 9.6, -0.97); bk.rotation.y = Math.PI;
-    gate.add(f, bk); scene.add(gate); keepCircle(0, GATE_Z, 15); }
 
   // ---------- district gates: one arch where each district avenue leaves the plaza, with a lantern that lights once the fox visits ----------
   const districtGates = DISTRICTS.map(dc => {
@@ -924,7 +954,7 @@ async function init() {
   tickers.push((t, dt) => { dayPhase = (dayPhase + dt / DAY_LEN) % 1; applyTime(dayPhase); const n = nightK > 0.5; if (n !== lastNight) { lastNight = n; timeLabel(); } });
 
   // ---------- wandering foxes ----------
-  [[45, 35], [115, 40], [160, 45], [205, 35], [290, 30], [340, 40], [20, 30]].map(([a, r]) => A(a, r)).forEach(([hx, hz], i) => {
+  [[36, 38], [108, 42], [180, 46], [252, 40], [324, 42], [160, 64], [20, 30]].map(([a, r]) => A(a, r)).forEach(([hx, hz], i) => {
     const src = i % 2 ? fluffy : fox, { holder, model } = placeModel(src, 1.1 + rnd() * 0.3);
     holder.position.set(hx, 0, hz); scene.add(holder);
     const mx = new THREE.AnimationMixer(model); mixers.push(mx);
@@ -957,14 +987,14 @@ async function init() {
 
   // ---------- modes, camera, input ----------
   let mode = 'overview', flying = false, landing = false, transT = 0, idleT = 0, shift = 0, flyHold = 0;
-  const ov = { target: new THREE.Vector3(PLAZA[0] - 14, 0, PLAZA[1] - 12), yaw: 0, pitch: 0.74, dist: 0, base: 0 };
+  const ov = { target: new THREE.Vector3(PLAZA[0] - 8, 0, PLAZA[1] + 2), yaw: 0, pitch: 0.74, dist: 0, base: 0 };
   const fol = { yaw: 0, pitch: 0.34, dist: innerWidth < 700 ? 12 : 10 }; let arrived = false;
   const portrait = () => camera.aspect < 0.8;
   const overviewDist = () => {
     const v = THREE.MathUtils.degToRad(camera.fov / 2), hh = Math.atan(Math.tan(v) * camera.aspect);
-    return portrait() ? THREE.MathUtils.clamp(112 / Math.tan(hh), 200, 520) : THREE.MathUtils.clamp(Math.max(156 / Math.tan(hh), 140 / Math.tan(v) * 0.8), 190, 560);
+    return portrait() ? THREE.MathUtils.clamp(122 / Math.tan(hh), 200, 560) : THREE.MathUtils.clamp(Math.max(160 / Math.tan(hh), 150 / Math.tan(v) * 0.8), 190, 580);
   };
-  ov.base = ov.dist = overviewDist(); if (portrait()) { ov.pitch = 1.0; ov.target.x = 18; ov.target.z = PLAZA[1] - 22; }
+  ov.base = ov.dist = overviewDist(); if (portrait()) { ov.pitch = 1.0; ov.target.x = -18; ov.target.z = PLAZA[1] - 4; }
   camera.position.set(0, ov.dist * 1.5, ov.dist * 1.4); const camLook = ov.target.clone();
 
   const body = document.body, modeTop = $('#mode-top'), flyBtn = $('#fly-btn'), flyPad = $('#fly-pad'); let flyHintShown = false;
@@ -1089,6 +1119,7 @@ async function init() {
   let hasRun = false;
   function goTo(x, z, goal) {
     if (flying) setFlying(false);
+    { const r = plazaR(x, z); if (r < 12) { const a = angOf(x, z); [x, z] = atAng(a, 12.2); } } // a click on the fountain stops at its rim
     hasRun = true;
     route = planRoute(x, z, goal?.via); routeGoal = goal; moveTarget = route.shift() || null; stuckT = 0; lastProgress = 1e9;
     body.classList.toggle('is-running', !!moveTarget); dismissHint();
@@ -1227,6 +1258,7 @@ async function init() {
 
   // ---------- collision ----------
   function collide(p) {
+    if (p.y < 2.6) { const dx = p.x - PLAZA[0], dz = p.z - PLAZA[1], d = Math.hypot(dx, dz); if (d < 10.1 + RADIUS) { const k = d > 1e-3 ? (10.1 + RADIUS) / d : 0; p.x = PLAZA[0] + (k ? dx * k : 10.1 + RADIUS); p.z = PLAZA[1] + dz * k; } }
     for (const c of colliders) {
       if (p.y > c.h + 0.3) continue;
       if (c.kind === 'circle') { const dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), min = c.r + RADIUS; if (d < min && d > 1e-4) { p.x = c.x + dx / d * min; p.z = c.z + dz / d * min; } continue; }

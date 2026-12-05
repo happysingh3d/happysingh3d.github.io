@@ -32,13 +32,12 @@ const P = (a, r) => { const t = a * Math.PI / 180; return [+(Math.sin(t) * r).to
 const A = (a, d, s = 0) => { const t = a * Math.PI / 180; return [+(Math.sin(t) * d + Math.cos(t) * s).toFixed(2), +(PLAZA[1] - Math.cos(t) * d + Math.sin(t) * s).toFixed(2)]; };
 export { A };
 // The park is a fountain plaza with six district avenues. Each avenue has its own exhibits along the way.
-export const AVENUES = [
+export const AVENUES = [ // five districts spread evenly round the plaza (72° apart), so no side of the park sits empty
   { id: 'north', angle: 0, length: 136, width: 7 },
-  { id: 'design', angle: 45, length: 90, width: 6 },
-  { id: 'east', angle: 90, length: 117, width: 7 },
-  { id: 'market', angle: 140, length: 98, width: 10 },
-  { id: 'south', angle: 180, length: 156, width: 7 },
-  { id: 'games', angle: 255, length: 160, width: 8 }, // one long games street; Project Frontier closes it, new games move in along it
+  { id: 'design', angle: 72, length: 90, width: 6 },
+  { id: 'east', angle: 144, length: 117, width: 7 },
+  { id: 'market', angle: 216, length: 98, width: 10 },
+  { id: 'games', angle: 288, length: 160, width: 8 }, // one long games street; Project Frontier closes it, new games move in along it
 ];
 export const GATE = { d: 140 }, SPAWN = { d: 150 };
 const ccv = id => `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View`;
@@ -105,7 +104,7 @@ export const BUILDINGS = [
     ],
   },
   {
-    id: 'video', type: 'video', at: A(90, 125), w: 22, d: 16, h: 17, opens: 'site', site: SITES.video,
+    id: 'video', type: 'video', at: A(144, 125), w: 22, d: 16, h: 17, opens: 'site', site: SITES.video,
     title: 'Video studio', sub: 'Opens the video editing website', district: 'Video editing', accent: '#d4577a',
     tagline: 'Television edits, motion graphics and short film.',
     items: [
@@ -118,20 +117,20 @@ export const BUILDINGS = [
     ],
   },
   {
-    id: 'toolkit', type: 'workshop', at: A(140, 105), w: 22, d: 14, h: 9, opens: 'site', site: SITES.toolkit,
+    id: 'toolkit', type: 'workshop', at: A(216, 105), w: 22, d: 14, h: 9, opens: 'site', site: SITES.toolkit,
     title: '3D Artist Toolkit', sub: 'Free web app: opens the toolkit', district: 'Tool market', accent: '#2f9c95',
     tagline: 'Free tools that run in your browser.',
     items: [{ id: 'toolkit', title: '3D Artist Toolkit', kind: 'link', cover: img('toolkit'), href: SITES.toolkit.url, hrefLabel: 'Open the toolkit',
       description: 'Free and runs in your browser: normal-map generator, material preview, Maya and Blender script generators, texture packer.', meta: 'Free, web' }],
   },
   ...TOOLS.map(([id, title, sub, slug, icon], i) => ({
-    id: `shop-${id}`, type: 'shop', icon, at: A(140, SHOP_SPOTS[i][0], SHOP_SPOTS[i][1]), face: A(140, SHOP_SPOTS[i][0]), w: 6, d: 5, h: 4.6, overview: false,
+    id: `shop-${id}`, type: 'shop', icon, at: A(216, SHOP_SPOTS[i][0], SHOP_SPOTS[i][1]), face: A(216, SHOP_SPOTS[i][0]), w: 6, d: 5, h: 4.6, overview: false,
     title, sub: `${sub}, Blender`, district: 'Tool market', accent: SHOP_ACCENTS[i], body: SHOP_BODIES[i],
     tagline: 'A Blender add-on on Gumroad.',
     items: [{ id, title, kind: 'link', href: gum(slug), hrefLabel: 'View on Gumroad', description: `${sub}. A Blender add-on sold on Gumroad.`, meta: 'Blender add-on' }],
   })),
   {
-    id: 'shop-happy3d', type: 'shop', icon: 'radial', at: A(140, 30, -9), face: A(140, 30), w: 6, d: 5, h: 4.6, overview: false,
+    id: 'shop-happy3d', type: 'shop', icon: 'radial', at: A(216, 30, -9), face: A(216, 30), w: 6, d: 5, h: 4.6, overview: false,
     title: 'Happy3D', sub: 'Maya-style controls, Blender', district: 'Tool market', accent: '#e8a33d', body: '#fbe6c4',
     tagline: 'Free and open source. In development.',
     items: [{ id: 'happy3d', title: 'Happy3D', kind: 'note', badge: 'In development',
@@ -139,10 +138,10 @@ export const BUILDINGS = [
       meta: 'Blender add-on, Python, GPL · coming soon' }],
   },
   {
-    id: 'about', type: 'kiosk', at: A(180, 32, 11), face: A(180, 32), w: 5, d: 3.6, h: 3.6,
+    id: 'about', type: 'kiosk', at: A(180, 26), w: 5, d: 3.6, h: 3.6,
     title: 'About Happy', sub: 'Who made this park', district: 'Welcome', accent: '#3f8f5a',
     tagline: 'Who built this park, and how to reach him.',
-    items: [{ id: 'about', title: 'Hello', kind: 'about', photo: img('happy-portrait'), body: [
+    items: [{ id: 'about', title: 'Hello', kind: 'about', photo: img('happy-portrait-2'), body: [
       'I’m Happy Singh (Harpreet Singh Uppal), a 3D artist and animator in Mohali, India. I model, rig, texture and animate for games and real-time apps, and I build the tools and small games you’ll find around this park.',
       'AI helps me explore and move fast at the start. The finishing — topology, UVs, materials, timing — I do by hand.',
       'Every building here holds a piece of my work. Empty plots are where new pieces will move in.',
@@ -150,7 +149,7 @@ export const BUILDINGS = [
   },
   // Game district: the real Project 0 lot builds. Click one to play full screen.
   {
-    id: 'game-foxfire', type: 'lot', at: A(255, 44, -21), face: A(255, 44), lot: [24, 24], boxH: 22, model: 'assets/lots/ink-fox-shrine.glb', fit: [20, 20, 20],
+    id: 'game-foxfire', type: 'lot', at: A(288, 44, -21), face: A(288, 44), lot: [24, 24], boxH: 22, model: 'assets/lots/ink-fox-shrine.glb', fit: [20, 20, 20],
     anim: 'stand_idle', toon: true, opens: 'game', game: 'foxfire',
     title: 'Foxfire Watch', sub: 'Ink Fox Shrine: play the game', district: 'Games', accent: '#f0a030', lotLabel: 'Project 0 lot 343',
     tagline: 'Defend the shrine as the Ink Fox.', controls: GAME_CONTROLS.foxfire,
@@ -158,7 +157,7 @@ export const BUILDINGS = [
       description: 'Defend the shrine as the Ink Fox: dash between attacks and build lantern turrets. Every fifth wave the hive adapts to what hurt it most.', meta: 'Three.js, keyboard' }],
   },
   {
-    id: 'game-mirror', type: 'lot', at: A(255, 48, 18), face: A(255, 48), lot: [26, 18], boxH: 12, model: 'assets/lots/mirror-race.glb', fit: [22, 14, 12],
+    id: 'game-mirror', type: 'lot', at: A(288, 48, 18), face: A(288, 48), lot: [26, 18], boxH: 12, model: 'assets/lots/mirror-race.glb', fit: [22, 14, 12],
     opens: 'game', game: 'mirror-race',
     title: 'Mirror Race', sub: 'Racing pavilion: play the game', district: 'Games', accent: '#2fd3e8', lotLabel: 'Project 0 lot 3076',
     tagline: 'A neon time trial with reversed steering.', controls: GAME_CONTROLS['mirror-race'],
@@ -166,7 +165,7 @@ export const BUILDINGS = [
       description: 'A two-lap neon time trial against seven racers, with reversed steering. Start on a practice difficulty.', meta: 'Three.js, keyboard' }],
   },
   {
-    id: 'game-hive', type: 'lot', at: A(255, 86, -23), face: A(255, 86), lot: [34, 24], boxH: 26, model: 'assets/lots/hive-queen.glb', fit: [30, 21, 26],
+    id: 'game-hive', type: 'lot', at: A(288, 86, -23), face: A(288, 86), lot: [34, 24], boxH: 26, model: 'assets/lots/hive-queen.glb', fit: [30, 21, 26],
     anim: '*', game: 'hive-adapt', href: 'https://deadhunk.itch.io/hive-adapt',
     title: 'Hive Adapt', sub: 'The Hive Queen: play here or on itch.io', district: 'Games', accent: '#f5c430', lotLabel: 'Project 0 lot 297',
     tagline: 'Hold the Core against a swarm that learns how you fight.', controls: GAME_CONTROLS['hive-adapt'],
@@ -176,7 +175,7 @@ export const BUILDINGS = [
       meta: 'Three.js (Project 0 version) · full game on itch.io' }],
   },
   {
-    id: 'game-neon', type: 'lot', at: A(255, 86, 18), face: A(255, 86), lot: [26, 18], boxH: 12, model: 'assets/lots/haven-station.glb', fit: [22, 14, 11],
+    id: 'game-neon', type: 'lot', at: A(288, 86, 18), face: A(288, 86), lot: [26, 18], boxH: 12, model: 'assets/lots/haven-station.glb', fit: [22, 14, 11],
     opens: 'game', game: 'neon-rescue',
     title: 'Neon Rescue', sub: 'Haven Station: play the game', district: 'Games', accent: '#ff5fa8', lotLabel: 'Project 0 build',
     tagline: 'Find your friends in District 07.', controls: GAME_CONTROLS['neon-rescue'],
@@ -184,7 +183,7 @@ export const BUILDINGS = [
       description: 'Find your friends in District 07 and bring everyone home before your energy runs out.', meta: 'Three.js, keyboard' }],
   },
   {
-    id: 'game-afterglow', type: 'lot', at: A(255, 111, 19), face: A(255, 111), lot: [12, 12], boxH: 19, model: 'assets/lots/afterglow-lighthouse.glb', fit: [11, 11, 18.5],
+    id: 'game-afterglow', type: 'lot', at: A(288, 111, 19), face: A(288, 111), lot: [12, 12], boxH: 19, model: 'assets/lots/afterglow-lighthouse.glb', fit: [11, 11, 18.5],
     opens: 'game', game: 'afterglow',
     title: 'Afterglow', sub: 'The Last Lighthouse: play the game', district: 'Games', accent: '#3fd0c9', lotLabel: 'Project 0 lot 788',
     tagline: 'Guide seven lost sky rays home before nightfall.', controls: GAME_CONTROLS.afterglow,
@@ -205,7 +204,7 @@ export const BUILDINGS = [
     ],
   },
   {
-    id: 'design', type: 'design', at: A(45, 98), w: 22, d: 16, h: 19, opens: 'site', site: SITES.graphic,
+    id: 'design', type: 'design', at: A(72, 98), w: 22, d: 16, h: 19, opens: 'site', site: SITES.graphic,
     title: 'Design studio', sub: 'Opens the graphic design website', district: 'Graphic design', accent: '#0d99ff',
     tagline: 'Brand identity, packaging and typography.',
     items: [
@@ -218,13 +217,13 @@ export const BUILDINGS = [
     ],
   },
   {
-    id: 'frontier', type: 'outpost', at: A(255, 166), w: 14, d: 10, h: 6.5,
-    title: 'Project Frontier', sub: 'Survival game in Unity, in development', district: 'Games', accent: '#d98a3a',
+    id: 'frontier', type: 'outpost', at: A(288, 166), w: 14, d: 10, h: 6.5,
+    title: 'Project Frontier', sub: 'Survival game, now in Unreal Engine 5', district: 'Games', accent: '#d98a3a',
     tagline: 'A first-person survival game. The war ended; the instructions didn’t.',
     items: [{ id: 'frontier', title: 'Project Frontier', kind: 'images', cover: img('frontier-river'),
-      images: [['River, in the engine', img('frontier-river')], ['Meadow, in the engine', img('frontier-meadow')], ['Forest, in the engine', img('frontier-forest')], ['Concept: the starting region', img('frontier-concept-start')], ['Concept: the reclaimed world', img('frontier-concept-reclaimed')]],
-      description: 'My first-person survival game in Unity, in development: procedural terrain, rivers and forests, survival needs, tools and a day–night sky. The first three pictures are captured in the engine. The two concept boards set the look of the world. The other galleries here show the game’s assets.',
-      meta: 'Unity (URP), C#, procedural terrain · in development' },
+      images: [['River, from the earlier Unity build', img('frontier-river')], ['Meadow, from the earlier Unity build', img('frontier-meadow')], ['Forest, from the earlier Unity build', img('frontier-forest')], ['Concept: the starting region', img('frontier-concept-start')], ['Concept: the reclaimed world', img('frontier-concept-reclaimed')]],
+      description: 'My first-person survival game, now being rebuilt in Unreal Engine 5: a 2 × 2 km world that runs from a snowy mountain range down three rivers to the sea, with forest valleys, swimming, gathering and tiered base building in thatch, wood, stone and concrete. The story chapter runs from a boat landing to handing the watch to the next keeper. These pictures come from the earlier Unity build and the concept boards; new Unreal captures are on the way.',
+      meta: 'Unreal Engine 5 (Lumen, Nanite) · rebuilt from Unity · in development' },
     { id: 'frontier-vehicles', title: 'Frontier assets: vehicles', kind: 'images', cover: 'assets/web/pf-pickup-truck-a.webp',
       images: [['Pickup truck', 'assets/web/pf-pickup-truck-a.webp'], ['Pickup truck, rear', 'assets/web/pf-pickup-truck-b.webp'], ['Pickup truck, another angle', 'assets/web/pf-pickup-truck-c.webp'], ['Utility van', 'assets/web/pf-rusted-van-a.webp'], ['Utility van, rear', 'assets/web/pf-rusted-van-b.webp'], ['Utility van, another angle', 'assets/web/pf-rusted-van-c.webp'], ['Rusted sedan', 'assets/web/pf-rusted-sedan-a.webp'], ['Rusted sedan, rear', 'assets/web/pf-rusted-sedan-b.webp'], ['Rusted sedan, another angle', 'assets/web/pf-rusted-sedan-c.webp']],
       description: 'Abandoned vehicles that fill the roads of the reclaimed world, at real size. AI-assisted game assets in production, not final art: built with Tripo from my reference sheets, then curated, textured and set up for Unity by me. Rendered in Blender (Cycles) from three angles.', meta: 'Tripo (AI) + Blender + Unity · 3 assets · in production' },
@@ -245,7 +244,7 @@ export const BUILDINGS = [
       description: 'Held tools and weapons. Six were made from the game’s own inventory icons; first-person grips come next. AI-assisted game assets in production, not final art: built with Tripo from my reference sheets, then curated, textured and set up for Unity by me. Rendered in Blender (Cycles) from three angles.', meta: 'Tripo (AI) + Blender + Unity · 8 assets · in production' }],
   },
   {
-    id: 'itch', type: 'marquee', at: A(255, 124, -17), face: A(255, 124), w: 10, d: 3, h: 9, opens: 'link', href: 'https://deadhunk.itch.io/',
+    id: 'itch', type: 'marquee', at: A(288, 124, -17), face: A(288, 124), w: 10, d: 3, h: 9, opens: 'link', href: 'https://deadhunk.itch.io/',
     title: '18 games on itch.io', sub: 'Browser games: opens itch.io', district: 'Games', accent: '#fa5c5c',
     tagline: 'Eighteen browser games, from bullet-heaven to streamer party games.',
     games: ['Hive Adapt', 'Shardfall', 'Block City Mayhem', 'Marble Mayhem', 'Chat Court', 'Chat Royale', 'Crowd Defusal', 'Dungeon Panic', 'Titan Rumble', 'Aetherforge', 'Rhythm Surge', 'Shadow Blade', 'Cosmic Forge', 'Abyss Deck', 'Void Drifter', 'Neon Grid', 'Deep Core', 'Chrono Survivors'],
@@ -259,10 +258,10 @@ export const BUILDINGS = [
 // main: true marks the districts a visitor should see first.
 export const DISTRICTS = [
   { id: 'animation', n: '01', title: 'Animation', sub: 'Rigs, motion and effects', angle: 0, accent: '#3d8fb8', main: true, hero: 'animation', stop: 126 },
-  { id: 'games', n: '02', title: 'Games', sub: 'Play them, and Project Frontier', angle: 255, accent: '#f0a030', main: true, anchor: [92, 16], stop: 38 },
-  { id: 'video', n: '03', title: 'Video', sub: 'Edits and motion graphics', angle: 90, accent: '#d4577a', main: true, hero: 'video', stop: 108 },
-  { id: 'design', n: '04', title: 'Design', sub: 'Brand, packaging, type', angle: 45, accent: '#0d99ff', main: true, hero: 'design', stop: 82 },
-  { id: 'tools', n: '05', title: 'Toolkit', sub: 'Blender add-ons and web tools', angle: 140, accent: '#2f9c95', anchor: [70, 10], stop: 60 },
+  { id: 'games', n: '02', title: 'Games', sub: 'Play them, and Project Frontier', angle: 288, accent: '#f0a030', main: true, anchor: [92, 16], stop: 38 },
+  { id: 'video', n: '03', title: 'Video', sub: 'Edits and motion graphics', angle: 144, accent: '#d4577a', main: true, hero: 'video', stop: 108 },
+  { id: 'design', n: '04', title: 'Design', sub: 'Brand, packaging, type', angle: 72, accent: '#0d99ff', main: true, hero: 'design', stop: 82 },
+  { id: 'tools', n: '05', title: 'Toolkit', sub: 'Blender add-ons and web tools', angle: 216, accent: '#2f9c95', anchor: [70, 10], stop: 60 },
 ];
 
 
@@ -288,20 +287,20 @@ export const EXHIBITS = [
   { avenue: 0, d: 74, side: 1, kind: 'model', building: 'creatures', item: 'hiveboss', h: 2.8 },
   { avenue: 0, d: 82, side: 1, kind: 'model', building: 'creatures', item: 'matriarch', h: 2.6 },
   { avenue: 0, d: 104, side: -1, kind: 'poster', building: 'animation', item: 'pipeline' },
-  { avenue: 90, d: 36, side: 1, kind: 'screen', building: 'video', item: 'judge-edit' },
-  { avenue: 90, d: 50, side: -1, kind: 'screen', building: 'video', item: 'motion' },
-  { avenue: 90, d: 70, side: 1, kind: 'screen', building: 'video', item: 'short-film' },
-  { avenue: 45, d: 36, side: -1, kind: 'easel', building: 'design', item: 'brand' },
-  { avenue: 45, d: 46, side: 1, kind: 'easel', building: 'design', item: 'honey' },
-  { avenue: 45, d: 62, side: -1, kind: 'easel', building: 'design', item: 'typography' },
-  { avenue: 255, d: 132, side: -1, kind: 'poster', building: 'frontier', item: 'frontier', image: 3 },
-  { avenue: 255, d: 132, side: 1, kind: 'poster', building: 'frontier', item: 'frontier', image: 0 },
-  { avenue: 255, d: 141, side: -1, kind: 'poster', building: 'frontier', item: 'frontier-vehicles', image: 0 },
-  { avenue: 255, d: 141, side: 1, kind: 'poster', building: 'frontier', item: 'frontier-props', image: 0 },
-  { avenue: 255, d: 150, side: -1, kind: 'poster', building: 'frontier', item: 'frontier-yard', image: 0 },
-  { avenue: 255, d: 150, side: 1, kind: 'poster', building: 'frontier', item: 'frontier-packs', image: 0 },
-  { avenue: 255, d: 122, side: 1, kind: 'poster', building: 'frontier', item: 'frontier-tools', image: 3 },
-  ...[[31, -1], [31, 1], [64, -1], [64, 1], [100, -1], [100, 1]].map(([d, side], i) => ({ avenue: 255, d, side, kind: 'standee',
+  { avenue: 144, d: 36, side: 1, kind: 'screen', building: 'video', item: 'judge-edit' },
+  { avenue: 144, d: 50, side: -1, kind: 'screen', building: 'video', item: 'motion' },
+  { avenue: 144, d: 70, side: 1, kind: 'screen', building: 'video', item: 'short-film' },
+  { avenue: 72, d: 36, side: -1, kind: 'easel', building: 'design', item: 'brand' },
+  { avenue: 72, d: 46, side: 1, kind: 'easel', building: 'design', item: 'honey' },
+  { avenue: 72, d: 62, side: -1, kind: 'easel', building: 'design', item: 'typography' },
+  { avenue: 288, d: 132, side: -1, kind: 'poster', building: 'frontier', item: 'frontier', image: 3 },
+  { avenue: 288, d: 132, side: 1, kind: 'poster', building: 'frontier', item: 'frontier', image: 0 },
+  { avenue: 288, d: 141, side: -1, kind: 'poster', building: 'frontier', item: 'frontier-vehicles', image: 0 },
+  { avenue: 288, d: 141, side: 1, kind: 'poster', building: 'frontier', item: 'frontier-props', image: 0 },
+  { avenue: 288, d: 150, side: -1, kind: 'poster', building: 'frontier', item: 'frontier-yard', image: 0 },
+  { avenue: 288, d: 150, side: 1, kind: 'poster', building: 'frontier', item: 'frontier-packs', image: 0 },
+  { avenue: 288, d: 122, side: 1, kind: 'poster', building: 'frontier', item: 'frontier-tools', image: 3 },
+  ...[[31, -1], [31, 1], [64, -1], [64, 1], [100, -1], [100, 1]].map(([d, side], i) => ({ avenue: 288, d, side, kind: 'standee',
     title: STANDEES[i][0], sub: STANDEES[i][1], href: `https://deadhunk.itch.io/${STANDEES[i][2]}`, color: STANDEES[i][3] })),
 ];
 
