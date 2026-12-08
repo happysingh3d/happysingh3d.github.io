@@ -1,4 +1,4 @@
-/* Happy Singh Park (next): calmer overlay. Loaded after styles.css by /preview/. */
+/* Happy Singh Park: calmer overlay. Loaded after styles.css by the homepage. */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .hud-left { display: grid; gap: 8px; justify-items: start; pointer-events: none; }

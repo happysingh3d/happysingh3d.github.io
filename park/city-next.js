@@ -581,7 +581,7 @@ async function init() {
   };
   // paths, plaza and plaza ring sit a few cm apart; polygon offsets keep them from flickering at overview distance
   // six district avenues run out from the plaza; side buildings get a short path to their avenue
-  for (const av of AVENUES) { const [ax, az] = A(av.angle, 17), [bx, bz] = A(av.angle, av.length); strip(ax, az, bx, bz, av.width); segs[segs.length - 1].avenue = true; }
+  for (const av of AVENUES) { const [ax, az] = A(av.angle, 17), [bx, bz] = A(av.angle, av.length); strip(ax, az, bx, bz, av.width); Object.assign(segs[segs.length - 1], { avenue: true, angle: av.angle }); }
   { const [ax, az] = A(180, 17), [bx, bz] = A(180, 23.6); strip(ax, az, bx, bz, 3); segs[segs.length - 1].avenue = true; } // a short walk to the About kiosk
   for (const p of places) { if (p.hidden || !p.b.face || p.b.type === 'shop') continue; strip(p.front.x, p.front.z, p.b.face[0], p.b.face[1], 4); }
   // the bed under the stones: dark packed grit that shows in the joints
@@ -728,7 +728,16 @@ async function init() {
   // benches sit on the grass: around the plaza between the avenues, and beside each avenue facing it
   const pathClear = (x, z, margin) => { for (const sg of segs) { const dx = sg.bx - sg.ax, dz = sg.bz - sg.az, l2 = dx * dx + dz * dz; let t = ((x - sg.ax) * dx + (z - sg.az) * dz) / l2; t = Math.max(0, Math.min(1, t)); if (Math.hypot(x - (sg.ax + t * dx), z - (sg.az + t * dz)) < sg.hw - 2.5 + margin) return false; } return true; };
   const benchSpots = [];
-  const exhibitSpots = EXHIBITS.map(ex => { const av = AVENUES.find(v => v.angle === ex.avenue); return A(ex.avenue, ex.d, ex.side * (av.width / 2 + 3.4)); });
+  // an exhibit never stands on another path: if a side path or junction is in the way, it slides along its avenue until clear
+  const segDistTo = (x, z, sg) => { const dx = sg.bx - sg.ax, dz = sg.bz - sg.az, l2 = dx * dx + dz * dz; const t = Math.max(0, Math.min(1, ((x - sg.ax) * dx + (z - sg.az) * dz) / l2)); return Math.hypot(x - (sg.ax + t * dx), z - (sg.az + t * dz)); };
+  const onOtherPath = (x, z, own, pad) => Math.hypot(x - PLAZA[0], z - PLAZA[1]) < 20.5 || segs.some(sg => sg !== own && segDistTo(x, z, sg) < sg.w / 2 + pad);
+  const exhibitPos = new Map();
+  for (const ex of EXHIBITS) {
+    const av = AVENUES.find(v => v.angle === ex.avenue), off = ex.side * (av.width / 2 + 3.4), own = segs.find(sg => sg.avenue && sg.angle === ex.avenue);
+    let d = ex.d; for (const step of [0, 3, -3, 6, -6, 9, -9, 12, -12]) { const [x, z] = A(ex.avenue, ex.d + step, off); if (!onOtherPath(x, z, own, 2.2)) { d = ex.d + step; break; } }
+    exhibitPos.set(ex, d);
+  }
+  const exhibitSpots = EXHIBITS.map(ex => { const av = AVENUES.find(v => v.angle === ex.avenue); return A(ex.avenue, exhibitPos.get(ex), ex.side * (av.width / 2 + 3.4)); });
   const GATE_D = 21, gatePosts = DISTRICTS.flatMap(dc => { const av = AVENUES.find(v => v.angle === dc.angle), h = av.width / 2 + 1.4; return [A(dc.angle, GATE_D, h), A(dc.angle, GATE_D, -h)]; });
   const nearExhibit = (x, z) => exhibitSpots.some(([ex, ez]) => Math.hypot(ex - x, ez - z) < 8) || gatePosts.some(([gx, gz]) => Math.hypot(gx - x, gz - z) < 5.5);
   { let lastA = -99; for (let deg = 0; deg < 360; deg += 2) { const [x, z] = A(deg, 22.5); if (deg - lastA >= 16 && pathClear(x, z, 1.9) && !nearExhibit(x, z)) { benchSpots.push({ x, z, back: Math.atan2(x - PLAZA[0], z - PLAZA[1]) }); lastA = deg; } } }
@@ -770,7 +779,7 @@ async function init() {
     const caption = (g, title, sub, accent, y, w = 2.6) => { const c = signMesh({ title, sub, accent }, w, w * 0.22); c.position.set(0, y, 0.02); g.add(c); return c; };
     for (const ex of EXHIBITS) {
       const av = AVENUES.find(v => v.angle === ex.avenue), off = ex.side * (av.width / 2 + 3.4);
-      const [x, z] = A(ex.avenue, ex.d, off), [fx, fz] = A(ex.avenue, ex.d, 0);
+      const ed = exhibitPos.get(ex), [x, z] = A(ex.avenue, ed, off), [fx, fz] = A(ex.avenue, ed, 0);
       const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = Math.atan2(fx - x, fz - z); scene.add(g);
       const bld = BUILDINGS.find(bb => bb.id === ex.building), item = bld?.items.find(i => i.id === ex.item), accent = ex.color || bld?.accent || '#3d8fb8';
       if (ex.kind === 'model') {
@@ -864,7 +873,7 @@ async function init() {
     spots.forEach(([x, z], i) => { fl.setMatrixAt(i, mm.makeTranslation(x, 0.22, z)); fl.setColorAt(i, cc.set(['#f4a3c0', '#fbe07a', '#ffffff', '#c7a6f2', '#f6b26b'][i % 5])); });
     scene.add(fl); }
 
-  { const lamps = []; for (const s of segs) { const len = Math.hypot(s.bx - s.ax, s.bz - s.az), ux = (s.bx - s.ax) / len, uz = (s.bz - s.az) / len; for (let d = 9, side = 1; d < len - 4; d += 15, side *= -1) lamps.push([s.ax + ux * d - uz * side * (s.hw - 1.5), s.az + uz * d + ux * side * (s.hw - 1.5)]); }
+  { const lamps = []; for (const s of segs) { const len = Math.hypot(s.bx - s.ax, s.bz - s.az), ux = (s.bx - s.ax) / len, uz = (s.bz - s.az) / len; for (let d = 9, side = 1; d < len - 4; d += 15, side *= -1) { const lx = s.ax + ux * d - uz * side * (s.hw - 1.5), lz = s.az + uz * d + ux * side * (s.hw - 1.5); if (!segs.some(o => o !== s && segDistTo(lx, lz, o) < o.w / 2 + 0.9) && !exhibitSpots.some(([ex, ez]) => Math.hypot(ex - lx, ez - lz) < 2.4)) lamps.push([lx, lz]); } }
     const poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.12, 4.2, 8).translate(0, 2.1, 0), M(0x2f3a40), lamps.length);
     const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.32, 12, 8).translate(0, 4.4, 0), new THREE.MeshBasicMaterial({ color: 0xfff3d6 }), lamps.length);
     const mm = new THREE.Matrix4(); lamps.forEach(([x, z], i) => { mm.makeTranslation(x, 0, z); poles.setMatrixAt(i, mm); heads.setMatrixAt(i, mm); });

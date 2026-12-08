@@ -9,7 +9,7 @@ export const SITE = {
   role: '3D artist and animator',
   email: 'harpreetsinghuppal26@gmail.com',
   // "Classic view" goes to the earlier homepage, kept at /classic.html when the park went live.
-  classicUrl: 'https://happysingh3d.com/preview/classic.html', // preview: the new classic page; goes back to /classic.html when this replaces the live park
+  classicUrl: 'https://happysingh3d.com/classic.html',
   resumeUrl: 'https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf',
   links: [
     ['Gumroad', 'https://deadhunk.gumroad.com/'],
