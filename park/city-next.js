@@ -162,7 +162,6 @@ async function init() {
   const BUILD = {
     tower(b) {
       const g = new THREE.Group(), W = b.w, D = b.d, H = b.h, podH = 7, pw = W + 6, pd = D + 6, acc = hex(b.accent);
-      const covers = b.items.filter(i => i.cover).map(i => i.cover);
       g.add(box(pw, podH, pd, M(0xe3ded4), 0, podH / 2, 0));
       const wt = windowTex('#3b6a8a', '#a8d6ec'); wt.repeat.set(W / 3, H / 3.4);
       const towerGlass = new THREE.MeshStandardMaterial({ map: wt, roughness: 0.3, metalness: 0.2, envMapIntensity: 1.2, emissiveMap: wt, emissive: 0xffe9bf, emissiveIntensity: 0 });
@@ -174,13 +173,63 @@ async function init() {
       const tickMat = basic(tick);
       for (const [w, rot, x, z] of [[pw, 0, 0, pd / 2 + 0.03], [pw, Math.PI, 0, -pd / 2 - 0.03], [pd, Math.PI / 2, pw / 2 + 0.03, 0], [pd, -Math.PI / 2, -pw / 2 - 0.03, 0]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.5), tickMat); m.position.set(x, podH - 1.0, z); m.rotation.y = rot; g.add(m); }
       tickers.push((t, dt) => { if (!reduced) tick.offset.x -= dt * 0.035; });
-      // Times Square screens
-      const scr = (w, h, aspectOff, every, x, y, z, rot) => { const texs = covers.map(u => coverTex(u, w / h)); const s = screen(w, h, texs, every, aspectOff); const bz = bezel(w, h); const grp = new THREE.Group(); s.position.z = 0.25; grp.add(bz, s); grp.position.set(x, y, z); grp.rotation.y = rot; g.add(grp); };
-      scr(9.4, 13.5, 0, 4.2, W / 2 - 5.2, podH + 4 + 6.75, D / 2 + 0.2, 0);                 // tall front screen, right side
-      scr(W - 1.5, 8.5, 1.3, 5.0, 0, podH + 30, D / 2 + 0.2, 0);                             // wide upper front screen
-      scr(D - 4, 15, 2.1, 4.6, W / 2 + 0.2, podH + 14, 0, Math.PI / 2);                      // right side screen
-      scr(D - 3, 9, 0.7, 5.4, -W / 2 - 0.2, podH + 32, 0, -Math.PI / 2);                      // left side upper screen
-      scr(W - 4, 11, 3.0, 4.8, 0, podH + 22, -D / 2 - 0.2, Math.PI);                          // back screen
+      const by0 = podH + 3, bbH0 = 11; // the corner billboard's floor and height (below), so the front screen lines up with it
+      // Times Square screens. All five are 16:9, like the footage, and each picture is fitted whole (letterboxed if needed),
+      // so nothing is cropped. Every screen shows a different piece; one screen changes at a time, always to a piece no
+      // other screen is showing, with a short dip to black and a caption naming it.
+      const extra = (BUILDINGS.find(o => o.id === 'characters')?.items || []).filter(i => i.cover && i.id !== 'explorer'); // the explorer cover is too small for a big screen
+      const pieces = [...b.items.filter(i => i.cover), ...extra];
+      const pieceTex = pieces.map(p => {
+        const w = 960, h = 540, c = document.createElement('canvas'); c.width = w; c.height = h; const cg = c.getContext('2d');
+        cg.fillStyle = '#0c1518'; cg.fillRect(0, 0, w, h);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; t.userData.ready = false;
+        const im = new Image(); im.onload = () => { const k = Math.min(w / im.width, h / im.height), iw = im.width * k, ih = im.height * k; cg.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih); t.needsUpdate = true; t.userData.ready = true; }; im.src = p.cover;
+        return t;
+      });
+      const capTex = pieces.map(p => tex2d(1024, 140, (c, w, h) => {
+        c.fillStyle = 'rgba(12,21,24,0.82)'; c.beginPath(); c.roundRect(0, 0, w, h, 22); c.fill();
+        c.fillStyle = b.accent; c.fillRect(0, 0, 14, h);
+        c.textBaseline = 'middle'; c.fillStyle = '#ffffff'; fit(c, p.title, w - 90, 56, 600, DISPLAY); c.fillText(p.title, 44, h * 0.38);
+        c.fillStyle = '#8fe6ff'; fit(c, p.meta || '', w - 90, 32, 500, BODY); c.fillText(p.meta || '', 44, h * 0.76);
+      }));
+      const screens = [];
+      const scr = (w, x, y, z, rot) => {
+        const h = w * 9 / 16, mat = basic(pieceTex[0]);
+        const s = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); s.position.z = 0.25;
+        const cw = Math.min(w * 0.55, 7.4), ch = cw * 140 / 1024, cap = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), basic(capTex[0], { transparent: true }));
+        cap.position.set(-w / 2 + 0.4 + cw / 2, -h / 2 + 0.4 + ch / 2, 0.3);
+        const grp = new THREE.Group(); grp.add(bezel(w, h), s, cap); grp.position.set(x, y, z); grp.rotation.y = rot; g.add(grp);
+        screens.push({ mat, cap, cur: -1 });
+      };
+      scr(9.4, W / 2 - 5.2, by0 + bbH0 / 2, D / 2 + 0.2, 0);                // front, beside the corner billboard
+      scr(W - 1.5, 0, podH + 30, D / 2 + 0.2, 0);                           // wide upper front screen
+      scr(D - 4, W / 2 + 0.2, podH + 14, 0, Math.PI / 2);                    // right side screen
+      scr(D - 3, -W / 2 - 0.2, podH + 32, 0, -Math.PI / 2);                  // left side upper screen
+      scr(W - 4, 0, podH + 22, -D / 2 - 0.2, Math.PI);                       // back screen
+      const shown = pieces.map(() => -1e9); // when each piece last left a screen
+      const show = (sc, k, t) => { if (sc.cur >= 0) shown[sc.cur] = t; sc.cur = k; sc.mat.map = pieceTex[k]; sc.cap.material.map = capTex[k]; };
+      screens.forEach((sc, i) => show(sc, i % pieces.length, 0));            // start on five different pieces
+      const HOLD = 3.4, FADE = 0.35, sphere = new THREE.Sphere(), frustum = new THREE.Frustum(), pm = new THREE.Matrix4();
+      let turn = 0, nextAt = 6, fading = null, placed = false;
+      tickers.push((t, dt) => {
+        if (reduced || pieces.length <= screens.length) return;              // nothing spare to change to: keep the set as it is
+        if (!placed) { g.updateWorldMatrix(true, false); sphere.set(new THREE.Vector3(0, (podH + H) / 2, 0).applyMatrix4(g.matrixWorld), Math.hypot(pw, podH + H, pd) / 2); placed = true; }
+        pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(pm);
+        if (!frustum.intersectsSphere(sphere)) { nextAt += dt; if (fading) fading.t0 += dt; return; } // off screen: hold still
+        if (fading) {
+          const u = (t - fading.t0) / FADE;
+          if (u >= 1 && !fading.swapped) {
+            // the piece that has been off every screen the longest comes in, so each gets a turn before any comes back
+            let k = -1; for (let j = 0; j < pieces.length; j++) if (pieceTex[j].userData.ready && !screens.some(o => o.cur === j) && (k < 0 || shown[j] < shown[k])) k = j;
+            if (k >= 0) show(fading.sc, k, t); fading.swapped = true;
+          }
+          fading.sc.mat.color.setScalar(u < 1 ? 1 - u : Math.min(1, u - 1));
+          if (u >= 2) fading = null;
+          return;
+        }
+        if (t < nextAt) return;
+        nextAt = t + HOLD; fading = { sc: screens[turn], t0: t, swapped: false }; turn = (turn + 2) % screens.length; // hop round the tower
+      });
       // 3D corner billboard: the characters take turns stepping out onto a ledge in front of it
       const bbH = 11, bbW = 9.5, by = podH + 3, cx = -W / 2, cz = D / 2;
       const room = tex2d(512, 600, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0f2c4a'); gr.addColorStop(1, '#2a1650'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(143,230,255,.55)'; c.lineWidth = 3; for (let i = 0; i <= 10; i++) { const y = h * 0.62 + (h * 0.38) * Math.pow(i / 10, 1.8); c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } for (let i = -6; i <= 16; i++) { c.beginPath(); c.moveTo(w * 0.5 + (i - 5) * 18, h * 0.62); c.lineTo(w * 0.5 + (i - 5) * 120, h); c.stroke(); } });
