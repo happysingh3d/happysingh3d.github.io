@@ -167,15 +167,14 @@ async function init() {
       const towerGlass = new THREE.MeshStandardMaterial({ map: wt, roughness: 0.3, metalness: 0.2, envMapIntensity: 1.2, emissiveMap: wt, emissive: 0xffe9bf, emissiveIntensity: 0 });
       nightFx.push(k => { towerGlass.emissiveIntensity = k * 1.1; });
       g.add(box(W, H, D, towerGlass, 0, podH + H / 2, 0));
-      for (const [sx, sz] of [[1, 1], [1, -1], [-1, -1]]) g.add(box(0.9, H, 0.9, M(0xebe6dc), sx * W / 2, podH + H / 2, sz * D / 2));
+      for (const [sx, sz] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) g.add(box(0.9, H, 0.9, M(0xebe6dc), sx * W / 2, podH + H / 2, sz * D / 2));
       // LED ticker around the podium
       const tick = tickerTex('Character animation   ·   Rigging   ·   Real-time effects   ·   Maya   ·   Unity   ·   ', '#8fe6ff', '#0c1518'); tick.repeat.set(2.2, 1);
       const tickMat = basic(tick);
       for (const [w, rot, x, z] of [[pw, 0, 0, pd / 2 + 0.03], [pw, Math.PI, 0, -pd / 2 - 0.03], [pd, Math.PI / 2, pw / 2 + 0.03, 0], [pd, -Math.PI / 2, -pw / 2 - 0.03, 0]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.5), tickMat); m.position.set(x, podH - 1.0, z); m.rotation.y = rot; g.add(m); }
       tickers.push((t, dt) => { if (!reduced) tick.offset.x -= dt * 0.035; });
-      const by0 = podH + 3, bbH0 = 11; // the corner billboard's floor and height (below), so the screens can clear it
       // Times Square screens. Each side of the tower is one big screen, edge to edge between the corner pillars and from the
-      // podium to the crown (the front and left sides start above the corner billboard, and a fifth screen fills the gap beside it).
+      // podium to the crown.
       // Pictures are cover-fitted, so tall faces show the middle of each frame, like a teaser. Every screen shows a different piece;
       // one screen changes at a time, always to a piece no other screen is showing, with a short dip to black and a caption naming it.
       const extra = (BUILDINGS.find(o => o.id === 'characters')?.items || []).filter(i => i.cover && i.id !== 'explorer'); // the explorer cover is too small for a big screen
@@ -208,14 +207,12 @@ async function init() {
         grp.position.set(Math.sin(rot) * out + Math.cos(rot) * (x0 + x1) / 2, (y0 + y1) / 2, Math.cos(rot) * out - Math.sin(rot) * (x0 + x1) / 2); grp.rotation.y = rot; g.add(grp);
         screens.push({ mat, cap, cur: -1 });
       };
-      // limits: corner pillars are 0.9 thick at ±W/2, so screens stop 0.05 short of them; the corner billboard (front-left) and
-      // its frame reach x = -0.2 across the front, z = 0.5 along the left side, and y = by0 + bbH0 + 0.6
-      const edge = W / 2 - 0.5, base = podH + 0.5, top = podH + H - 0.5, overBB = by0 + bbH0 + 0.7;
-      scr(-0.05, edge, base, overBB - 0.1, D / 2, 0);                 // front, beside the corner billboard
-      scr(-edge, edge, overBB, top, D / 2, 0);                        // front, above the billboard to the crown
-      scr(-edge, edge, base, top, W / 2, Math.PI / 2);                // right side, full height
-      scr(-edge, edge, overBB, top, W / 2, -Math.PI / 2);             // left side, above the billboard
-      scr(-edge, edge, base, top, D / 2, Math.PI);                    // back, full height
+      // corner pillars are 0.9 thick at ±W/2, so the screens stop 0.05 short of them, and run from the podium to the crown
+      const edge = W / 2 - 0.5, base = podH + 0.5, top = podH + H - 0.5;
+      scr(-edge, edge, base, top, D / 2, 0);                          // front
+      scr(-edge, edge, base, top, W / 2, Math.PI / 2);                // right side
+      scr(-edge, edge, base, top, W / 2, -Math.PI / 2);               // left side
+      scr(-edge, edge, base, top, D / 2, Math.PI);                    // back
       const shown = pieces.map(() => -1e9); // when each piece last left a screen
       const show = (sc, k, t) => { if (sc.cur >= 0) shown[sc.cur] = t; sc.cur = k; sc.mat.map = pieceTex[k]; sc.cap.material.map = capTex[k]; };
       screens.forEach((sc, i) => show(sc, i % pieces.length, 0));            // start on five different pieces
@@ -240,14 +237,8 @@ async function init() {
         if (t < nextAt) return;
         nextAt = t + HOLD; fading = { sc: screens[turn], t0: t, swapped: false }; turn = (turn + 2) % screens.length; // hop round the tower
       });
-      // 3D corner billboard: the characters take turns stepping out onto a ledge in front of it
-      const bbH = 11, bbW = 9.5, by = podH + 3, cx = -W / 2, cz = D / 2;
-      const room = tex2d(512, 600, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0f2c4a'); gr.addColorStop(1, '#2a1650'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(143,230,255,.55)'; c.lineWidth = 3; for (let i = 0; i <= 10; i++) { const y = h * 0.62 + (h * 0.38) * Math.pow(i / 10, 1.8); c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } for (let i = -6; i <= 16; i++) { c.beginPath(); c.moveTo(w * 0.5 + (i - 5) * 18, h * 0.62); c.lineTo(w * 0.5 + (i - 5) * 120, h); c.stroke(); } });
-      const wingA = new THREE.Mesh(new THREE.PlaneGeometry(bbW, bbH), basic(room)); wingA.position.set(cx + bbW / 2, by + bbH / 2, cz + 0.35);
-      const wingB = new THREE.Mesh(new THREE.PlaneGeometry(bbW, bbH), basic(room)); wingB.position.set(cx - 0.35, by + bbH / 2, cz - bbW / 2); wingB.rotation.y = -Math.PI / 2;
-      const fr = M(0x161d22, { roughness: 0.5 }), lx = cx - 7, lz = cz + 7;
-      g.add(wingA, wingB, box(bbW + 0.6, 0.6, 0.8, fr, cx + bbW / 2, by + bbH + 0.3, cz + 0.4), box(0.8, 0.6, bbW + 0.6, fr, cx - 0.4, by + bbH + 0.3, cz - bbW / 2),
-        box(bbW + 0.6, 0.6, 0.8, fr, cx + bbW / 2, by - 0.3, cz + 0.4), box(0.8, 0.6, bbW + 0.6, fr, cx - 0.4, by - 0.3, cz - bbW / 2));
+      // the characters take turns stepping out onto a round ledge off the front-left corner, in front of the screens
+      const by = podH + 3, cx = -W / 2, cz = D / 2, fr = M(0x161d22, { roughness: 0.5 }), lx = cx - 7, lz = cz + 7;
       // the ledge sits fully outside the screens, so nobody stands inside the building
       const ledge = solid(new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.2, 0.6, 40), fr)); ledge.position.set(lx, by - 0.3, lz); g.add(ledge);
       const ledgeGlow = new THREE.Mesh(new THREE.TorusGeometry(3.6, 0.08, 6, 48), new THREE.MeshBasicMaterial({ color: 0x8fe6ff })); ledgeGlow.rotation.x = Math.PI / 2; ledgeGlow.position.set(lx, by + 0.02, lz); g.add(ledgeGlow);
