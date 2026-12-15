@@ -41,7 +41,7 @@
       <a class="hud-btn" href="https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
       <a id="classic-link" class="hud-btn" href="https://happysingh3d.com/classic.html" data-classic>Classic view</a>
     </nav>
-    <a class="classic-nudge" href="https://happysingh3d.com/classic.html" data-classic>Lost the fox? Tap Classic for the no-nonsense version.</a>
+    <a class="classic-nudge" href="https://happysingh3d.com/classic.html" data-classic><svg class="nudge-arrow" viewBox="0 0 60 70" width="40" height="46" aria-hidden="true" focusable="false"><path d="M30 66 C 20 48, 42 32, 30 8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M17 21 L30 6 L43 21" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lost the fox? Tap Classic for the no-nonsense version.</span></a>
     </div>
   </header>
 
@@ -76,5 +76,17 @@
 
   <dialog id="inspector" class="inspector"></dialog>
   <noscript><p class="status">The park needs JavaScript. <a href="https://happysingh3d.com/classic.html">Open the classic website</a>.</p></noscript>
+
+  <!-- preview only: a badge so it's clear this isn't the live park, and a shortcut to the Animation tower -->
+  <div id="pv-badge" style="position:fixed;left:50%;bottom:calc(124px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;flex-wrap:wrap;justify-content:center;max-width:92vw;text-align:center;gap:8px;align-items:center;padding:6px 8px 6px 14px;border-radius:999px;background:#1d2a30;color:#fff;font:600 13px Figtree,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25)">
+    PREVIEW (not live): new Animation tower screens + Classic arrow
+    <button id="pv-go" style="border:0;border-radius:999px;padding:6px 12px;background:#3d8fb8;color:#fff;font:600 13px Figtree,sans-serif;cursor:pointer">Go to Animation tower</button>
+  </div>
+  <script>
+    document.getElementById('pv-go').addEventListener('click', () => {
+      const chip = [...document.querySelectorAll('#directory .chip')].find(b => /animation/i.test(b.textContent));
+      if (chip) chip.click();
+    });
+  </script>
 </body>
 </html>
