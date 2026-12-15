@@ -1,130 +1,221 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <base href="/park/">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Happy Singh — 3D artist and animator (classic view)</title>
-  <link rel="canonical" href="https://happysingh3d.com/classic.html">
-  <meta name="description" content="Happy Singh, 3D artist and animator from Mohali: animation, video editing, graphic design, games and tools for 3D artists.">
-  <meta name="theme-color" content="#4a1420">
-  <link rel="icon" href="assets/img/hs.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="classic-next.css">
-  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
-  <script type="module" src="classic-next.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Singh · AI-First 3D Animator &amp; Real-Time Artist</title>
+<link rel="canonical" href="https://happysingh3d.com/classic.html">
+<meta name="description" content="Happy Singh, AI-first 3D animator and real-time artist from Mohali: 3D and animation, video editing and graphic design portfolios, games and tools for 3D artists.">
+<link rel="icon" href="/assets/hs.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;125,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--soft:#f5f6f8;--panel:#ffffff;--line:#e2e5ea;--ink:#14171d;--ink2:#3b414b;--mute:#5d646f;--acc:#c8381a;--acc2:#c8381a;--tint:#fbefeb;--wrap:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,48px)}
+h3{font-size:19px;font-stretch:112%;font-weight:600;line-height:1.25}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,104px) 0}
+.lead{color:var(--mute);max-width:62ch;margin-top:12px;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+header{background:#fff}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.main:hover{background:#a92e14;border-color:#a92e14}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* header */
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.logo{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:3px;background:var(--acc);transform:rotate(45deg)}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+nav a{text-decoration:none;color:var(--mute);padding:8px 0}
+nav a:hover{color:var(--ink)}
+nav a.cv{color:var(--acc2)}
+.park{min-height:44px;font-size:14px;border-color:var(--acc);color:var(--acc)}
+@media(max-width:700px){header .wrap{padding-block:10px}nav{order:3;width:100%}}
+
+/* hero */
+.hero{padding:clamp(32px,5vw,56px) 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(52px,8.4vw,104px);letter-spacing:-.01em}
+.role{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:600;font-size:clamp(19px,2vw,24px);margin-top:16px}
+.role b{color:var(--acc)}
+.hero h1{color:var(--ink)}
+.where{color:var(--mute);font-size:15px;margin-bottom:18px}
+.hero .lead{margin:18px 0 28px;color:var(--ink2)}
+.shot{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#2a2d32,#1b1c20 70%)}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.shot figcaption{position:absolute;left:16px;bottom:14px;font-size:13px;color:#c3c7ce}
+
+/* work */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+
+/* games */
+.feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:center;margin-bottom:36px}
+.feature img{border-radius:18px;width:100%;aspect-ratio:16/9;object-fit:cover}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);background:var(--tint);border-radius:999px;padding:3px 12px;margin-bottom:14px}
+.feature p{color:var(--ink2);margin-top:12px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:20px}
+.game{text-decoration:none}
+.game img,.game .itch{border-radius:12px;aspect-ratio:1;object-fit:cover;width:100%;background:var(--panel)}
+.game .itch{display:grid;place-content:center;text-align:center;background:var(--tint);color:var(--acc)}
+.game .itch b{font:800 44px/1 Archivo,sans-serif;font-stretch:125%}
+.game p{margin-top:10px;font-weight:600}
+.game small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+
+/* tools */
+.addons{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.addons a{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:600;font-size:15px}
+.addons a span{font-weight:400;color:var(--mute);font-size:13px}
+.addons a:hover{border-color:var(--acc);color:var(--acc)}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about img{border-radius:18px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:52% 50%}
+.about p{color:var(--ink2);margin-top:16px;max-width:60ch;font-size:17px}
+
+/* contact */
+.contact{background:var(--tint);color:var(--ink)}
+.contact h2{font-size:clamp(34px,5.4vw,64px)}
+.contact .mail{display:inline-block;font:600 clamp(19px,2.6vw,28px)/1.3 Archivo,sans-serif;font-stretch:112%;margin:20px 0 26px;overflow-wrap:anywhere}
+.contact .btn{border-color:var(--ink);color:var(--ink)}
+.contact .btn.dark{background:var(--acc);border-color:var(--acc);color:#fff}
+.contact .mail{color:var(--acc)}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-weight:600}
+footer{padding:24px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* portfolios */
+.ports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.port{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.port:hover{border-color:var(--acc)}
+.port .cover{aspect-ratio:4/3;width:100%;object-fit:cover}
+.port .teas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px 4px 0}
+.port .teas img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:6px}
+.port .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.port h3{font-size:clamp(24px,2.4vw,30px);font-stretch:125%;font-weight:800}
+.port .sub{color:var(--acc);font-weight:600}
+.port p{color:var(--mute);font-size:15px}
+.port .go{margin-top:auto;padding-top:10px}
+.port .go span{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600}
+.port:hover .go span{background:var(--acc)}
+.port{box-shadow:0 1px 2px rgba(20,23,29,.05),0 8px 24px rgba(20,23,29,.06)}
+/* ai */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.flow div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+.flow div.hand{border-color:var(--acc);background:var(--tint)}
+.flow b{display:block;font-size:17px;margin-bottom:6px}
+.flow span{color:var(--mute);font-size:14px}
+.flow i{font-style:normal;display:block;margin-top:12px;font-size:13px;color:var(--acc);font-weight:500}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px;border-top:1px solid var(--line);padding-top:26px}
+.skills b{display:block;margin-bottom:6px}
+.skills span{color:var(--mute);font-size:14px}
+@media(max-width:900px){.ports{grid-template-columns:minmax(0,1fr)}.flow,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.about .wrap,.feature{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.flow,.skills{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="durbar">
-  <a class="skip-link" href="#console">Skip to the work</a>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="#top"><i></i>Happy Singh</a>
+ <nav aria-label="Main"><a href="#portfolios">Portfolios</a><a href="#ai">AI workflow</a><a href="#games">Games</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#contact">Contact</a><a class="cv" href="https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf">Résumé ↗</a></nav>
+ <a class="btn park" href="https://happysingh3d.com/">← Back to the 3D park</a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <p class="where">Portfolio · Mohali, India</p>
+  <h1>Happy Singh</h1>
+  <p class="role">AI-First 3D Animator &amp; Real-Time Artist</p>
+  <p class="where" style="margin:8px 0 0">Animation &amp; Rigging <b style="color:var(--acc)">·</b> Unity VR/MR <b style="color:var(--acc)">·</b> Design &amp; Video</p>
+  <p class="lead">AI-first 3D animator and real-time artist. I use AI tools across every part of my daily work, from concepts, reference and scripting to image, video and voice generation and Python automation, then finish animation, rigging and final detail by hand.</p>
+  <div class="row"><a class="btn main" href="#portfolios">Choose a portfolio</a><a class="btn" href="https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf">Résumé (PDF) ↗</a></div>
+ </div>
+ <figure class="shot" style="margin:0"><img src="/assets/classic/pf-pickup-truck-a.webp" alt="Rusted pickup truck, a game asset for Project Frontier, rendered in Blender" width="1280" height="800"><figcaption>Pickup truck · AI-assisted with Tripo, finished by me in Blender</figcaption></figure>
+</div></section>
 
-  <header class="bar">
-    <a class="mark" href="/classic.html" aria-label="Happy Singh, home"><span class="mark-hs">HS</span><span class="mark-name">Happy Singh</span></a>
-    <nav class="bar-nav" aria-label="Sections">
-      <a href="/classic.html#console">Websites</a>
-      <a href="/classic.html#games">Games</a>
-      <a href="/classic.html#studio">Studio wall</a>
-      <a href="/classic.html#about">About</a>
-      <a href="https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      <a class="bar-park" href="/">Walk the 3D park</a>
-    </nav>
-  </header>
+<span id="work"></span><span id="services"></span>
+<section id="portfolios" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap">
+ <div class="head"><div><h2>Three portfolios, one artist</h2><p class="lead">Pick a craft. Each one opens its own site with the full work.</p></div></div>
+ <div class="ports" id="ports"></div>
+</div></section>
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <h1 id="hero-title">Hi, I am Happy Singh.<br>Welcome to my studio.</h1>
-      <p class="hero-by"><b>By day</b> I make 3D assets and animation for VR and MR training apps at a studio in Mohali.</p>
-      <p class="hero-by"><b>By night</b> I’m DeadHunk: browser games, Blender add-ons, and a survival game I’m rebuilding in Unreal.</p>
-      <div class="hero-actions">
-        <a class="btn-marigold" href="/">Walk the 3D park</a>
-        <a class="btn-thread" href="https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
-      </div>
-    </div>
-    <figure class="jharokha">
-      <div class="jharokha-arch"><img src="assets/web/happy-tall.webp" alt="Happy Singh in his studio" width="720" height="1280"></div>
-      <ul class="stickers" aria-label="Tools I use">
-        <li style="--r:-8deg;--x:-14%;--y:8%">Maya</li>
-        <li style="--r:6deg;--x:78%;--y:4%">Blender</li>
-        <li style="--r:-4deg;--x:84%;--y:40%">Unreal 5</li>
-        <li style="--r:9deg;--x:-18%;--y:46%">Unity</li>
-        <li style="--r:-7deg;--x:80%;--y:74%">ZBrush</li>
-        <li style="--r:5deg;--x:-12%;--y:80%">Substance</li>
-        <li class="sticker-fox" style="--r:-3deg;--x:30%;--y:93%">AI lover</li>
-      </ul>
-    </figure>
-  </section>
+<section id="ai" style="background:var(--soft)"><div class="wrap">
+ <h2>How I work with AI</h2>
+ <p class="lead">AI helps me explore and move fast at the start. The finishing (topology, UVs, materials, rigging and timing) I do by hand.</p>
+ <div class="flow">
+  <div><b>Concept &amp; reference</b><span>Ideas, mood, reference sheets and shot planning.</span><i>ChatGPT · Claude · Higgsfield</i></div>
+  <div><b>Generate &amp; block out</b><span>AI image, video, voice and 3D drafts to test fast.</span><i>Tripo · Higgsfield · ElevenLabs</i></div>
+  <div><b>Script &amp; automate</b><span>Python tools for Blender and Maya, C# for Unity, AI-assisted.</span><i>Python · C# · Three.js</i></div>
+  <div class="hand"><b>Finish by hand</b><span>Rigging, animation, retopology, UVs, PBR texturing, engine setup.</span><i>Maya · Blender · ZBrush · Substance · Unity</i></div>
+ </div>
+ <div class="skills">
+  <div><b>AI tools</b><span>ChatGPT, Claude, Higgsfield, Tripo, ElevenLabs; AI image, video, voice and 3D generation; AI-assisted scripting and game development</span></div>
+  <div><b>3D &amp; animation</b><span>Character animation, rigging and skinning, lip sync, retopology, UVs, PBR texturing</span></div>
+  <div><b>Real-time</b><span>Unity URP, AR/VR/MR asset integration, lightmap baking, optimisation, Three.js</span></div>
+  <div><b>Design &amp; video</b><span>Photoshop, Illustrator, Premiere Pro, After Effects, game UI and HUD</span></div>
+ </div>
+</div></section>
+<section id="games"><div class="wrap">
+ <div class="head"><div><h2>DeadHunk games</h2><p class="lead">Independent games I design, model and build under the DeadHunk name.</p></div></div>
+ <div class="feature">
+  <img src="/assets/classic/frontier-river.webp" alt="Project Frontier: first-person view across a forest river with a stone axe in hand" loading="lazy">
+  <div><span class="tag">In development</span><h3 style="font-size:clamp(24px,3vw,34px);font-stretch:125%;font-weight:800">Project Frontier</h3>
+  <p>A first-person survival game. The war ended; the instructions didn’t.</p>
+  <p>Now being rebuilt in Unreal Engine 5: a 2 × 2 km world from a snowy mountain range down three rivers to the sea, with tiered base building in thatch, wood, stone and concrete.</p>
+  </div>
+ </div>
+ <div class="games" id="gamesGrid"></div>
+</div></section>
 
-  <main id="main">
-    <section id="console" class="console-sec" aria-labelledby="console-title">
-      <div class="wrap">
-        <h2 id="console-title">Pick a cartridge.</h2>
-        <p class="sec-lead">Each cartridge is a full website of my work. Slot one in, then press start.</p>
-        <div class="console">
-          <div class="tv">
-            <div class="tv-screen" id="tv-screen">
-              <img id="tv-poster" alt="">
-              <div class="tv-frame" id="tv-frame"></div>
-              <div class="tv-title" id="tv-title"><b></b><span></span></div>
-            </div>
-            <div class="tv-base">
-              <span class="tv-played" id="tv-played">Played 0 of 4</span>
-              <button class="btn-start" id="tv-start" type="button">Press start</button>
-            </div>
-          </div>
-          <div class="rack" id="rack" role="listbox" aria-label="Websites"></div>
-        </div>
-      </div>
-    </section>
+<section id="tools" style="padding-top:0"><div class="wrap">
+ <h2>Tools for artists</h2>
+ <p class="lead">A free browser toolkit (normal maps, material preview, Maya and Blender script generators, texture packer) and Blender add-ons on Gumroad.</p>
+ <div class="addons" id="addons"></div>
+</div></section>
 
-    <section id="games" class="games-sec" aria-labelledby="games-title">
-      <div class="wrap">
-        <h2 id="games-title">The game shelf.</h2>
-        <p class="sec-lead">My survival game, and games you can play right here in the browser.</p>
-        <div id="frontier"></div>
-        <div class="shelf" id="shelf"></div>
-      </div>
-    </section>
+<section class="about" id="about" style="background:var(--soft)"><div class="wrap">
+ <img src="/assets/classic/happy-studio.webp" alt="Happy Singh at his desk in the studio" loading="lazy">
+ <div><h2>About</h2>
+  <p>I’m Happy Singh (Harpreet Singh Uppal), a 3D artist and animator in Mohali, India. I model, rig, texture and animate for games and real-time apps, and I build tools and small games of my own.</p>
+  <p>AI helps me explore and move fast at the start. The finishing (topology, UVs, materials, timing) I do by hand.</p>
+  <div class="row" style="margin-top:26px"><a class="btn main" href="https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf">Download résumé (PDF) ↗</a><a class="btn" href="#contact">Get in touch</a></div>
+ </div>
+</div></section>
 
-    <section id="studio" class="studio-sec" aria-labelledby="studio-title">
-      <div class="wrap">
-        <h2 id="studio-title">The studio wall.</h2>
-        <p class="sec-lead">Pieces pinned up from every craft. Open one for the full recording or the original files.</p>
-        <div class="wall-filters" id="wall-filters" role="group" aria-label="Show"></div>
-        <div class="wall" id="wall"></div>
-      </div>
-    </section>
-  </main>
+<section class="contact" id="contact"><div class="wrap">
+ <h2>Let’s work together</h2>
+ <a class="mail" href="mailto:harpreetsinghuppal26@gmail.com?subject=Hello%20Happy">harpreetsinghuppal26@gmail.com</a>
+ <div class="row"><a class="btn dark" href="mailto:harpreetsinghuppal26@gmail.com?subject=Hello%20Happy">Email Happy</a><a class="btn" href="https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf">Résumé (PDF) ↗</a></div>
+ <div class="links"><a href="https://deadhunk.gumroad.com/">Gumroad ↗</a><a href="https://deadhunk.itch.io/">itch.io ↗</a><a href="https://github.com/happysingh3d">GitHub ↗</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Harpreet Singh Uppal</span><a href="#top">Back to top ↑</a></div></footer>
 
-  <section id="about" class="about-sec" aria-labelledby="about-title">
-    <div class="wrap about-grid">
-      <div class="about-pic"><img src="assets/web/happy-studio.webp" alt="Happy Singh in his studio, in a black shirt" width="1600" height="900" loading="lazy"></div>
-      <div class="about-copy">
-        <h2 id="about-title">A bit about me.</h2>
-        <div id="about-body"></div>
-        <ul class="facts">
-          <li><b>Based in</b> Mohali, Punjab</li>
-          <li><b>Speaks</b> Punjabi, Hindi, English</li>
-          <li><b>Online as</b> DeadHunk</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="lantern-sec" aria-labelledby="lantern-title">
-    <div class="wrap lantern-grid">
-      <button class="lantern" id="lantern" type="button" aria-describedby="lantern-hint"><span class="lantern-body"></span><span class="lantern-glow"></span></button>
-      <div>
-        <h2 id="lantern-title">Light the lantern, say hello.</h2>
-        <p id="lantern-hint" class="lantern-hint">Tap the lantern three times. Or skip the ritual and write to me.</p>
-        <p class="contact-row"><a id="mail" class="btn-marigold" href="#"></a><a class="btn-thread" href="https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></p>
-        <p class="links" id="links"></p>
-      </div>
-    </div>
-  </section>
-
-  <footer class="foot"><span>© <span id="year"></span> Harpreet Singh Uppal</span><a href="https://happysingh3d.com/assets/Harpreet-Singh-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="/">Walk the 3D park</a></footer>
-  <dialog id="inspector" class="inspector"></dialog>
+<script>
+{
+const P3='https://happysingh3d.com/3d-portfolio/', PV='https://happysingh3d.com/video-portfolio/', PG='https://happysingh3d.com/graphic-portfolio/', PARK='https://happysingh3d.com/park/';
+const PORTS=[
+ [P3,'3D & animation','Form, movement, and the work behind the frame.','Character animation, rigging, real-time effects and technical studies.','speaker-hero',['anim-03','ink-fox','rig'],'Open the 3D portfolio'],
+ [PV,'Video editing','Finding the story in every frame.','Editing, motion graphics and storytelling, from television to short-form work.','judge-edit',['motion','short-film','anim-01'],'Open the video portfolio'],
+ [PG,'Graphic design','Ideas with a visual identity.','Brand identities, typography, packaging and communication design.','honey',['brand','typography','toolkit'],'Open the design portfolio'],
+];
+const GAMES=[['foxfire','Foxfire Watch','Defend the shrine as the Ink Fox',PARK],['hive-adapt','Hive Adapt','Waves that evolve; co-op on itch.io','https://deadhunk.itch.io/hive-adapt'],['mirror-race','Mirror Race','Neon time trial, reversed steering',PARK],['neon-rescue','Neon Rescue','Bring everyone home in District 07',PARK],['afterglow','Afterglow','Guide the lost manta rays home',PARK]];
+const ADDONS=[['UrbanCraft','Real-world city scenes','sxikuz'],['UnwrapCraft','UV workflow tools','bwhxby'],['Meshfill 2.0','Patch and fill meshes','vxigiq'],['CableCrafter Pro','Cables and curves','rebvyi'],['GameReady','Asset preparation','bebyo'],['HardCraft','Hard-surface modelling','xlqjabq'],['MechAnatomy Craft','Mechanical modelling','dlcveq'],['Modeling Toolkit','Bundle of modelling tools','foopa'],['Everything Pack','Every tool in one bundle','ykdrdu']];
+const $=id=>document.getElementById(id);
+$('ports').innerHTML=PORTS.map(p=>`<a class="port" href="${p[0]}"><img class="cover" src="/assets/classic/${p[4]}.webp" alt="" loading="lazy"><div class="teas">${p[5].map(t=>`<img src="/assets/classic/${t}.webp" alt="" loading="lazy">`).join('')}</div><div class="body"><h3>${p[1]}</h3><span class="sub">${p[2]}</span><p>${p[3]}</p><div class="go"><span>${p[6]} ↗</span></div></div></a>`).join('');
+$('gamesGrid').innerHTML=GAMES.map(g=>`<a class="game" href="${g[3]}"><img src="/assets/classic/${g[0]}.webp" alt="${g[1]}" loading="lazy"><p>${g[1]}<small>${g[2]}</small></p></a>`).join('')+`<a class="game" href="https://deadhunk.itch.io/"><div class="itch"><b>18</b>games on itch.io</div><p>DeadHunk on itch.io<small>Browser games, including party games for streamers</small></p></a>`;
+$('addons').innerHTML=`<a href="https://happysingh3d.com/3d-toolkit/" style="border-color:var(--acc)">3D Artist Toolkit ↗<span>Free, in the browser</span></a>`+ADDONS.map(a=>`<a href="https://deadhunk.gumroad.com/l/${a[2]}">${a[0]} ↗<span>${a[1]}</span></a>`).join('');
+}
+</script>
 </body>
 </html>
