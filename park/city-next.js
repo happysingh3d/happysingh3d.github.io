@@ -168,11 +168,6 @@ async function init() {
       nightFx.push(k => { towerGlass.emissiveIntensity = k * 1.1; });
       g.add(box(W, H, D, towerGlass, 0, podH + H / 2, 0));
       for (const [sx, sz] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) g.add(box(0.9, H, 0.9, M(0xebe6dc), sx * W / 2, podH + H / 2, sz * D / 2));
-      // LED ticker around the podium
-      const tick = tickerTex('Character animation   ·   Rigging   ·   Real-time effects   ·   Maya   ·   Unity   ·   ', '#8fe6ff', '#0c1518'); tick.repeat.set(2.2, 1);
-      const tickMat = basic(tick);
-      for (const [w, rot, x, z] of [[pw, 0, 0, pd / 2 + 0.03], [pw, Math.PI, 0, -pd / 2 - 0.03], [pd, Math.PI / 2, pw / 2 + 0.03, 0], [pd, -Math.PI / 2, -pw / 2 - 0.03, 0]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.5), tickMat); m.position.set(x, podH - 1.0, z); m.rotation.y = rot; g.add(m); }
-      tickers.push((t, dt) => { if (!reduced) tick.offset.x -= dt * 0.035; });
       // Times Square screens. Each side of the tower is one big screen, edge to edge between the corner pillars and from the
       // podium to the crown.
       // Pictures are cover-fitted, so tall faces show the middle of each frame, like a teaser. Every screen shows a different piece;
@@ -215,8 +210,9 @@ async function init() {
       scr(-edge, edge, base, top, D / 2, Math.PI);                    // back
       const shown = pieces.map(() => -1e9); // when each piece last left a screen
       const show = (sc, k, t) => { if (sc.cur >= 0) shown[sc.cur] = t; sc.cur = k; sc.mat.map = pieceTex[k]; sc.cap.material.map = capTex[k]; };
-      screens.forEach((sc, i) => show(sc, i % pieces.length, 0));            // start on five different pieces
+      screens.forEach((sc, i) => show(sc, i % pieces.length, 0));            // start on a different piece each
       const HOLD = 3.4, FADE = 0.35, sphere = new THREE.Sphere(), frustum = new THREE.Frustum(), pm = new THREE.Matrix4();
+      const order = screens.map((_, i) => i).sort((a, b) => (a % 2) - (b % 2) || a - b); // front, left, right, back: every screen gets a turn
       let turn = 0, nextAt = 6, fading = null, placed = false;
       tickers.push((t, dt) => {
         if (reduced || pieces.length <= screens.length) return;              // nothing spare to change to: keep the set as it is
@@ -235,7 +231,7 @@ async function init() {
           return;
         }
         if (t < nextAt) return;
-        nextAt = t + HOLD; fading = { sc: screens[turn], t0: t, swapped: false }; turn = (turn + 2) % screens.length; // hop round the tower
+        nextAt = t + HOLD; fading = { sc: screens[order[turn]], t0: t, swapped: false }; turn = (turn + 1) % order.length;
       });
       // the characters take turns stepping out onto a round ledge off the front-left corner, in front of the screens
       const by = podH + 3, cx = -W / 2, cz = D / 2, fr = M(0x161d22, { roughness: 0.5 }), lx = cx - 7, lz = cz + 7;
