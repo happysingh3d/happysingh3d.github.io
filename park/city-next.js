@@ -183,7 +183,12 @@ async function init() {
         const w = 960, h = 540, c = document.createElement('canvas'); c.width = w; c.height = h; const cg = c.getContext('2d');
         cg.fillStyle = '#0c1518'; cg.fillRect(0, 0, w, h);
         const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; t.userData.ready = false;
-        const im = new Image(); im.onload = () => { const k = Math.min(w / im.width, h / im.height), iw = im.width * k, ih = im.height * k; cg.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih); t.needsUpdate = true; t.userData.ready = true; }; im.src = p.cover;
+        const im = new Image(); im.onload = () => {
+          // a picture that isn't 16:9 sits on a soft, dimmed blow-up of itself, so the screen looks full instead of showing bars
+          const kc = Math.max(w / im.width, h / im.height), tiny = document.createElement('canvas'); tiny.width = 32; tiny.height = 18;
+          tiny.getContext('2d').drawImage(im, (32 - im.width * kc * 32 / w) / 2, (18 - im.height * kc * 18 / h) / 2, im.width * kc * 32 / w, im.height * kc * 18 / h);
+          cg.imageSmoothingEnabled = true; cg.drawImage(tiny, 0, 0, w, h); cg.fillStyle = 'rgba(8,14,18,0.45)'; cg.fillRect(0, 0, w, h);
+          const k = Math.min(w / im.width, h / im.height), iw = im.width * k, ih = im.height * k; cg.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih); t.needsUpdate = true; t.userData.ready = true; }; im.src = p.cover;
         return t;
       });
       const capTex = pieces.map(p => tex2d(1024, 140, (c, w, h) => {
@@ -201,11 +206,14 @@ async function init() {
         const grp = new THREE.Group(); grp.add(bezel(w, h), s, cap); grp.position.set(x, y, z); grp.rotation.y = rot; g.add(grp);
         screens.push({ mat, cap, cur: -1 });
       };
-      scr(9.4, W / 2 - 5.2, by0 + bbH0 / 2, D / 2 + 0.2, 0);                // front, beside the corner billboard
-      scr(W - 1.5, 0, podH + 30, D / 2 + 0.2, 0);                           // wide upper front screen
-      scr(D - 4, W / 2 + 0.2, podH + 14, 0, Math.PI / 2);                    // right side screen
-      scr(D - 3, -W / 2 - 0.2, podH + 32, 0, -Math.PI / 2);                  // left side upper screen
-      scr(W - 4, 0, podH + 22, -D / 2 - 0.2, Math.PI);                       // back screen
+      // each side gets one screen as wide as the face allows: the corner pillars sit at ±W/2 (0.9 thick) and the bezel adds 0.35 a side
+      const FULL = Math.min(W, D) - 0.9 - 0.7 - 0.2;                      // 18.2 on the 20 m tower: edge to edge, clear of the pillars
+      const frontW = (W / 2 - 0.45 - 0.1) - (-0.2 + 0.1) - 0.7;             // the gap between the corner billboard's frame and the right pillar
+      scr(frontW, (-0.1 + W / 2 - 0.55) / 2, by0 + bbH0 / 2, D / 2 + 0.2, 0); // front, beside the corner billboard
+      scr(FULL, 0, podH + 31, D / 2 + 0.2, 0);                              // front, upper
+      scr(FULL, W / 2 + 0.2, podH + 17, 0, Math.PI / 2);                    // right side
+      scr(FULL, -W / 2 - 0.2, podH + 33, 0, -Math.PI / 2);                  // left side, above the corner billboard
+      scr(FULL, 0, podH + 24, -D / 2 - 0.2, Math.PI);                       // back
       const shown = pieces.map(() => -1e9); // when each piece last left a screen
       const show = (sc, k, t) => { if (sc.cur >= 0) shown[sc.cur] = t; sc.cur = k; sc.mat.map = pieceTex[k]; sc.cap.material.map = capTex[k]; };
       screens.forEach((sc, i) => show(sc, i % pieces.length, 0));            // start on five different pieces
