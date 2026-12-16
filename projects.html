@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected Projects — Happy Singh</title>
+<meta name="description" content="Five 3D projects art directed and reviewed by Happy Singh, built with Codex. Explore gameplay captures, Blender renders and a short docking film.">
+<link rel="canonical" href="https://happysingh3d.com/projects.html">
+<meta name="theme-color" content="#121213">
+<link rel="icon" href="/assets/hs.svg" type="image/svg+xml">
+<meta property="og:title" content="Selected Projects — Happy Singh">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://happysingh3d.com/projects.html">
+<meta property="og:image" content="https://happysingh3d.com/assets/projects/cutline-gameplay.webp">
+<meta property="og:image:alt" content="Cutline excavator dropping gravel into Bay 01">
+<style>
+:root{color-scheme:dark;--bg:#121213;--ink:#faf8f4;--dim:#bab9b8;--line:#383839;--accent:#ff6c3e;--pad:clamp(20px,5vw,84px);--gap:clamp(32px,4vw,66px);--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;background:none;color:inherit;border:0;padding:0;cursor:pointer}
+a,button{touch-action:manipulation}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+::selection{background:#ffb193;color:#181515}
+svg{display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:min(calc(100% - 2 * var(--pad)),1480px);margin:auto}
+.skip{position:absolute;z-index:2;top:10px;left:10px;background:var(--ink);color:var(--bg);padding:10px 16px;transform:translateY(-180%)}
+.skip:focus{transform:none}
+.bar,nav,.identity,.credit,.line,.play,.viewer-top,.tools,.tool,footer{display:flex;align-items:center}
+.bar,footer,.viewer-top{justify-content:space-between}
+.bar{min-height:74px;border-bottom:1px solid var(--line)}
+.identity{gap:13px;font-weight:750;letter-spacing:-.04em;font-size:21px}
+.identity::before{content:"";width:14px;height:14px;background:var(--accent);border-radius:3px;transform:rotate(45deg);margin-left:2px}
+nav{gap:clamp(20px,3vw,44px);font-size:15px}
+nav a,footer a{display:inline-flex;align-items:center;gap:7px;min-height:44px}
+nav a:hover,footer a:hover,.tool:hover{color:var(--accent)}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:clamp(40px,4.3vw,72px) 0 clamp(34px,3.7vw,60px)}
+h1,h2{line-height:1;letter-spacing:-.061em;font-weight:700}
+h1{font-size:clamp(56px,6.6vw,108px)}
+.credit{gap:0;flex-direction:column;align-items:flex-start;font-size:clamp(15px,1.16vw,18px);color:var(--dim);padding-bottom:.21em;line-height:1.55}
+.credit strong{font-weight:600;color:var(--ink)}
+.entry,.pair{border-top:1px solid var(--line);padding:clamp(36px,4vw,66px) 0}
+article{scroll-margin-top:20px;min-width:0}
+.entry{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);grid-template-areas:"main info" "main extra";column-gap:var(--gap);row-gap:24px}
+.entry:first-of-type{padding-top:0;border:0}
+.info{grid-area:info;align-self:start}
+.main-shot{grid-area:main;align-self:start}
+.secondary{grid-area:extra;align-self:end}
+.entry.solo{grid-template-areas:"main info";grid-template-rows:auto}
+.solo .info{align-self:center}
+.line{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.line{gap:13px;color:var(--dim);margin:3px 0 clamp(13px,1.35vw,22px)}
+.line span{display:flex;align-items:center;gap:13px;color:var(--accent);font-weight:bold}
+.line span::after{content:"";width:34px;height:1px;background:var(--accent)}
+h2{font-size:clamp(34px,3.64vw,60px)}
+.wide-title{font-size:clamp(32px,3.23vw,53px)}
+.copy{line-height:1.5;font-size:clamp(16px,1.23vw,19px);margin-top:14px;max-width:39ch;color:var(--dim);text-wrap:pretty}
+.play{gap:13px;min-height:48px;width:fit-content;margin-top:clamp(15px,1.6vw,26px);font-weight:600;font-size:16px}
+.play i{display:grid;place-items:center;width:46px;height:46px;background:var(--accent);color:var(--bg);border-radius:50%;transition:background .2s,transform .2s}
+.play i svg{fill:currentColor;stroke:none}
+.play:hover i{background:var(--ink);transform:scale(1.06)}
+.play small{font:13px var(--mono);color:var(--dim)}
+.still{display:block;cursor:zoom-in}
+.still img{display:block;width:100%;height:auto;border-radius:8px;background:#222;transition:filter .2s}
+.still:hover img{filter:brightness(1.08)}
+.legend{display:flex;align-items:center;justify-content:space-between;margin-top:9px;min-height:24px;gap:8px;font-size:14px;color:var(--dim)}
+.legend svg{width:18px;height:18px}
+.still:hover .legend{color:var(--ink)}
+.still:hover svg{color:var(--accent)}
+.pair{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--gap)}
+.pair h2{font-size:clamp(34px,3.2vw,52px);margin:0 0 24px}
+.pair .line{margin-top:0}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--dim)}
+footer a:first-child{font-size:20px;font-weight:bold;letter-spacing:-.03em;color:var(--ink)}
+footer a:first-child:hover{color:var(--accent)}
+body:has(dialog[open]){overflow:hidden}
+dialog{padding:0;border:none;color:var(--ink);background:transparent;margin:auto;width:min(94vw,1680px);max-width:100%;max-height:100dvh;overflow:auto}
+dialog::backdrop{background:rgba(5,5,6,.97)}
+.viewer-top{padding-bottom:12px;gap:10px}
+#viewer-name{font-size:16px;font-weight:500}
+.tools{gap:7px}
+.tool{justify-content:center;height:44px;width:44px;flex:none;border:1px solid #575757;border-radius:50%}
+.tool:last-child{margin-left:10px}
+#screen img,#screen video{display:block;margin:auto;width:100%;height:auto;max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px);object-fit:contain}
+#screen video{background:#000}
+#screen img{width:auto;max-width:100%}
+[hidden]{display:none!important}
+@media(min-width:761px) and (max-width:1110px){
+ .entry{grid-template-columns:minmax(0,1.9fr) minmax(265px,1fr);row-gap:18px}
+ .secondary{width:86%}
+ .copy{font-size:15px;margin-top:10px}
+ .info .line{margin-bottom:11px}
+ .play{margin-top:12px;font-size:15px;gap:10px}
+ .play i{width:40px;height:40px}
+ .main-shot{align-self:center}
+}
+@media(max-width:850px){
+ .intro{align-items:start;flex-direction:column;gap:18px}
+ .credit{display:block}
+ .credit span+span::before{content:"  ·  ";color:var(--accent);white-space:pre}
+}
+@media(max-width:760px){
+ .bar{min-height:64px}
+ .identity{font-size:19px;gap:11px}
+ .identity::before{height:12px;width:12px}
+ .intro{padding:34px 0 31px;gap:13px}
+ h1{font-size:clamp(34px,9.5vw,68px)}
+ .entry,.entry.solo{grid-template-areas:"info" "main" "extra";grid-template-columns:minmax(0,1fr);gap:17px}
+ .entry.solo{grid-template-areas:"info" "main"}
+ .entry:first-of-type{padding-top:26px;border-top:1px solid var(--line)}
+ .info .line{margin:0 0 12px}
+ .copy{margin-top:10px;max-width:52ch}
+ .play{margin-top:14px;min-height:44px}
+ .play i{width:42px;height:42px}
+ .secondary{width:75%}
+ .pair{grid-template-columns:100%;gap:36px}
+ .pair article+article{padding-top:36px;border-top:1px solid var(--line)}
+ .pair h2{margin-bottom:20px}
+ .legend{margin-top:6px;font-size:13px}
+ .viewer-top{padding-bottom:10px}
+ #viewer-name{font-size:14px}
+ .tools{gap:5px}
+ .tool:last-child{margin-left:2px}
+}
+@media(max-width:520px){
+ nav{font-size:14px}
+ nav a:last-child{display:none}
+ .credit{display:flex;font-size:14px}
+ .credit span+span::before{content:none}
+ .line{font-size:11px}
+ .secondary{width:100%}
+ footer{font-size:14px;padding-block:20px}
+ footer a:first-child{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="start" viewBox="0 0 24 24"><path d="M7 4.8a.8.8 0 0 1 1.21-.69l12 7.2a.8.8 0 0 1 0 1.38l-12 7.2A.8.8 0 0 1 7 19.2Z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</svg>
+<a class="skip" href="#projects">Skip to projects</a>
+<div class="wrap">
+<header class="bar">
+ <a class="identity" href="/classic.html">Happy Singh</a>
+ <nav aria-label="Portfolio">
+  <a href="/classic.html#portfolios"><svg width="19" height="19" aria-hidden="true" style="transform:rotate(180deg)"><use href="#arrow"/></svg>Classic view</a>
+  <a href="/">3D park <svg width="18" height="18" aria-hidden="true" style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+ </nav>
+</header>
+<main id="projects">
+ <div class="intro">
+  <h1>Selected Projects</h1>
+  <p class="credit"><span>Art direction &amp; review by <strong>Happy Singh</strong></span> <span>Built with <strong>Codex</strong></span></p>
+ </div>
+
+ <article id="cutline" class="entry" aria-labelledby="cutline-name">
+  <div class="info">
+   <p class="line"><span>01</span> Browser prototype</p>
+   <h2 id="cutline-name">Cutline</h2>
+   <p class="copy">A tracked excavator scoops gravel, swings over Bay 01 and tips the load between the markers.</p>
+   <a class="play" href="/assets/projects/cutline.mp4" data-label="Cutline · Gameplay"><i><svg width="21" height="21" aria-hidden="true"><use href="#start"/></svg></i>Play work cycle <small>00:19</small></a>
+  </div>
+  <a class="still main-shot" href="/assets/projects/cutline-gameplay.webp" data-label="Cutline · Gameplay">
+   <img fetchpriority="high" width="1920" height="1080" src="/assets/projects/cutline-gameplay.webp" alt="Yellow excavator pouring gravel into the striped bay in a quarry">
+   <span class="legend">Gameplay capture<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </a>
+  <a class="still secondary" href="/assets/projects/cutline-cycles.webp" data-label="Cutline · Cycles render">
+   <img width="1920" height="1080" src="/assets/projects/cutline-cycles.webp" alt="Rear three-quarter view of the excavator with a loaded bucket above a gravel pile">
+   <span class="legend">Blender · Cycles render<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </a>
+ </article>
+
+ <article id="aster" class="entry" aria-labelledby="aster-name">
+  <div class="info">
+   <p class="line"><span>02</span> Blender film</p>
+   <h2 class="wide-title" id="aster-name">Aster Surveyor</h2>
+   <p class="copy">Two latches secure the courier to the lab. The lights turn from amber to mint.</p>
+   <a class="play" href="/assets/projects/aster-surveyor.mp4" data-label="Aster Surveyor · Docking film"><i><svg width="21" height="21" aria-hidden="true"><use href="#start"/></svg></i>Play short film <small>00:14</small></a>
+  </div>
+  <a class="still main-shot" href="/assets/projects/aster-surveyor.webp" data-label="Aster Surveyor · Orbital approach">
+   <img loading="lazy" width="1920" height="1080" src="/assets/projects/aster-surveyor.webp" alt="Ivory and teal research ship with an amber-lit cockpit above a blue ice moon">
+   <span class="legend">Orbital approach · Cycles render<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </a>
+  <a class="still secondary" href="/assets/projects/aster-latch.webp" data-label="Aster Surveyor · Docking latch">
+   <img loading="lazy" width="1920" height="1080" src="/assets/projects/aster-latch.webp" alt="Open jaws of the telescoping latch approaching the station’s receiver pin">
+   <span class="legend">Docking latch · Cycles render<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </a>
+ </article>
+
+ <article id="slipway" class="entry solo" aria-labelledby="slipway-name">
+  <div class="info">
+   <p class="line"><span>03</span> Browser prototype</p>
+   <h2 id="slipway-name">Slipway</h2>
+   <p class="copy">A wet circuit puts the Vela GT through a barrier test. Dents stay in the bodywork until the driver repairs the car.</p>
+   <a class="play" href="/assets/projects/slipway.mp4" data-label="Slipway · Gameplay"><i><svg width="21" height="21" aria-hidden="true"><use href="#start"/></svg></i>Play track test <small>00:20</small></a>
+  </div>
+  <a class="still main-shot" href="/assets/projects/slipway.webp" data-label="Slipway · Gameplay">
+   <img loading="lazy" width="1920" height="1080" src="/assets/projects/slipway.webp" alt="Orange Vela GT on the starting grid, with overhead lights reflected in the wet track">
+   <span class="legend">Starting grid · Gameplay capture<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </a>
+ </article>
+
+ <div class="pair">
+  <article id="merewick" aria-labelledby="merewick-name">
+   <p class="line"><span>04</span> Blender environment</p>
+   <h2 id="merewick-name">Merewick</h2>
+   <a class="still" href="/assets/projects/merewick.webp" data-label="Merewick · Dawn approach">
+    <img loading="lazy" width="1920" height="960" src="/assets/projects/merewick.webp" alt="Headlights reflect on a rain-soaked platform as an orange train approaches Merewick at dawn">
+    <span class="legend">Dawn approach · Blender render<svg aria-hidden="true"><use href="#expand"/></svg></span>
+   </a>
+  </article>
+  <article id="kanha" aria-labelledby="kanha-name">
+   <p class="line"><span>05</span> Blender character</p>
+   <h2 id="kanha-name">Kanha</h2>
+   <a class="still" href="/assets/projects/kanha.webp" data-label="Kanha · Tiger portrait">
+    <img loading="lazy" width="1920" height="1344" src="/assets/projects/kanha.webp" alt="Portrait of a tiger in grass, with fine whiskers and warm light on the striped coat">
+    <span class="legend">Tiger portrait · Blender render<svg aria-hidden="true"><use href="#expand"/></svg></span>
+   </a>
+  </article>
+ </div>
+</main>
+<footer><a href="/classic.html#contact">Contact Happy <svg width="18" height="18" aria-hidden="true" style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a><a href="#top">Back to top <svg width="18" height="18" aria-hidden="true" style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a></footer>
+</div>
+<dialog id="viewer" aria-labelledby="viewer-name">
+ <div class="viewer-top">
+  <p id="viewer-name" aria-live="polite"></p>
+  <div class="tools">
+   <button type="button" class="tool" id="previous" aria-label="Previous still"><svg width="21" height="21" aria-hidden="true" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+   <button type="button" class="tool" id="next" aria-label="Next still"><svg width="21" height="21" aria-hidden="true"><use href="#arrow"/></svg></button>
+   <button type="button" class="tool" id="dismiss" aria-label="Close viewer" autofocus><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+ </div>
+ <div id="screen"></div>
+</dialog>
+<script>
+(() => {
+ const byId = id => document.getElementById(id);
+ const dialog = byId('viewer');
+ if (!dialog.showModal) return;
+ const screen = byId('screen'), title = byId('viewer-name');
+ const prev = byId('previous'), next = byId('next');
+ const stills = Array.from(document.querySelectorAll('.still'));
+ let position;
+ function showStill(index) {
+  position = (index + stills.length) % stills.length;
+  const item = stills[position], image = new Image();
+  image.alt = item.querySelector('img').alt;
+  image.src = item.href;
+  screen.replaceChildren(image);
+  title.textContent = item.dataset.label;
+ }
+ function play(link) {
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.poster = link.closest('article').querySelector('.main-shot img').src;
+  video.setAttribute('aria-label', link.dataset.label);
+  video.src = link.href;
+  title.textContent = link.dataset.label;
+  screen.replaceChildren(video);
+  video.play().catch(() => { /* Native controls remain available. */ });
+ }
+ document.querySelectorAll('.still,.play').forEach(link => link.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
+  event.preventDefault();
+  const index = stills.indexOf(link);
+  prev.hidden = next.hidden = index < 0;
+  if (index >= 0) showStill(index);
+  dialog.showModal();
+  if (index < 0) play(link);
+ }));
+ prev.onclick = () => showStill(position - 1);
+ next.onclick = () => showStill(position + 1);
+ byId('dismiss').onclick = () => dialog.close();
+ dialog.addEventListener('keydown', event => {
+  if (prev.hidden) return;
+  if (event.key === 'ArrowRight') showStill(position + 1);
+  if (event.key === 'ArrowLeft') showStill(position - 1);
+ });
+ dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const box = dialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+ });
+ dialog.addEventListener('close', () => {
+  const video = screen.querySelector('video');
+  if (video) {
+   video.pause();
+   video.removeAttribute('src');
+   video.load();
+  }
+  screen.replaceChildren();
+ });
+})();
+</script>
+</body>
+</html>
