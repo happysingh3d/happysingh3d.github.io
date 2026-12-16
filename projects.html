@@ -135,6 +135,10 @@ dialog::backdrop{background:rgba(5,5,6,.97)}
  footer a:first-child{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.angles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,32px)}
+.entry .angles{grid-column:1/-1}
+#merewick .angles{margin-top:clamp(17px,1.75vw,24px)}
+@media(max-width:520px){.angles{grid-template-columns:100%;gap:17px}}
 </style>
 </head>
 <body id="top">
@@ -173,6 +177,16 @@ dialog::backdrop{background:rgba(5,5,6,.97)}
    <img width="1920" height="1080" src="/assets/projects/cutline-cycles.webp" alt="Rear three-quarter view of the excavator with a loaded bucket above a gravel pile">
    <span class="legend">Blender · Cycles render<svg aria-hidden="true"><use href="#expand"/></svg></span>
   </a>
+  <div class="angles">
+   <a class="still" href="/assets/projects/cutline-rear-quarter.webp" data-label="Cutline · Rear three-quarter view">
+    <img loading="lazy" width="1920" height="1080" src="/assets/projects/cutline-rear-quarter.webp" alt="The excavator from behind, with the tracks, counterweight and loaded bucket visible beside the gravel pile">
+    <span class="legend">Rear three-quarter view<svg aria-hidden="true"><use href="#expand"/></svg></span>
+   </a>
+   <a class="still" href="/assets/projects/cutline-bucket-linkage.webp" data-label="Cutline · Bucket linkage">
+    <img loading="lazy" width="1920" height="1080" src="/assets/projects/cutline-bucket-linkage.webp" alt="Close view of the pivot and linkage holding the bucket full of rocks beside the cab">
+    <span class="legend">Bucket linkage<svg aria-hidden="true"><use href="#expand"/></svg></span>
+   </a>
+  </div>
  </article>
 
  <article id="aster" class="entry" aria-labelledby="aster-name">
@@ -190,6 +204,16 @@ dialog::backdrop{background:rgba(5,5,6,.97)}
    <img loading="lazy" width="1920" height="1080" src="/assets/projects/aster-latch.webp" alt="Open jaws of the telescoping latch approaching the station’s receiver pin">
    <span class="legend">Docking latch · Cycles render<svg aria-hidden="true"><use href="#expand"/></svg></span>
   </a>
+  <div class="angles">
+   <a class="still" href="/assets/projects/aster-aft-engines.webp" data-label="Aster Surveyor · Twin engines">
+    <img loading="lazy" width="1920" height="1080" src="/assets/projects/aster-aft-engines.webp" alt="Aster from the rear, with two graphite engine housings and six glowing bars above the icy horizon">
+    <span class="legend">Twin engines<svg aria-hidden="true"><use href="#expand"/></svg></span>
+   </a>
+   <a class="still" href="/assets/projects/aster-underside-pallet.webp" data-label="Aster Surveyor · Underside and sample pallet">
+    <img loading="lazy" width="1920" height="1080" src="/assets/projects/aster-underside-pallet.webp" alt="Six containers secured under the hull between the survey booms, with the docking latches extended">
+    <span class="legend">Underside and sample pallet<svg aria-hidden="true"><use href="#expand"/></svg></span>
+   </a>
+  </div>
  </article>
 
  <article id="slipway" class="entry solo" aria-labelledby="slipway-name">
@@ -203,6 +227,16 @@ dialog::backdrop{background:rgba(5,5,6,.97)}
    <img loading="lazy" width="1920" height="1080" src="/assets/projects/slipway.webp" alt="Orange Vela GT on the starting grid, with overhead lights reflected in the wet track">
    <span class="legend">Starting grid · Gameplay capture<svg aria-hidden="true"><use href="#expand"/></svg></span>
   </a>
+  <div class="angles">
+   <a class="still" href="/assets/projects/slipway-vela-gt-rear-right.webp" data-label="Slipway · Vela GT · Rear right">
+    <img loading="lazy" width="1920" height="1080" src="/assets/projects/slipway-vela-gt-rear-right.webp" alt="Rear right view of the orange car with its spoiler and red tail lights reflected in the wet circuit">
+    <span class="legend">Vela GT · Rear right<svg aria-hidden="true"><use href="#expand"/></svg></span>
+   </a>
+   <a class="still" href="/assets/projects/slipway-vela-gt-low-front-left.webp" data-label="Slipway · Vela GT · Low front left">
+    <img loading="lazy" width="1920" height="1080" src="/assets/projects/slipway-vela-gt-low-front-left.webp" alt="Low front left view of the Vela GT with bright headlights, a wet track and pine trees behind it">
+    <span class="legend">Vela GT · Low front left<svg aria-hidden="true"><use href="#expand"/></svg></span>
+   </a>
+  </div>
  </article>
 
  <div class="pair">
@@ -213,6 +247,16 @@ dialog::backdrop{background:rgba(5,5,6,.97)}
     <img loading="lazy" width="1920" height="960" src="/assets/projects/merewick.webp" alt="Headlights reflect on a rain-soaked platform as an orange train approaches Merewick at dawn">
     <span class="legend">Dawn approach · Blender render<svg aria-hidden="true"><use href="#expand"/></svg></span>
    </a>
+   <div class="angles">
+    <a class="still" href="/assets/projects/merewick-north-end.webp" data-label="Merewick · North end">
+     <img loading="lazy" width="1920" height="1080" src="/assets/projects/merewick-north-end.webp" alt="Red lights on the end of train 618 beside a wet platform stretching into the dawn mist">
+     <span class="legend">North end<svg aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+    <a class="still" href="/assets/projects/merewick-platform-two.webp" data-label="Merewick · Platform two">
+     <img loading="lazy" width="1920" height="1080" src="/assets/projects/merewick-platform-two.webp" alt="Open train doors beneath the platform 2 sign, with warm light on the wet paving">
+     <span class="legend">Platform two<svg aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+   </div>
   </article>
   <article id="kanha" aria-labelledby="kanha-name">
    <p class="line"><span>05</span> Blender character</p>
